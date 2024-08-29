@@ -3,7 +3,7 @@
 
 <head>
 
-    <title>Light Academy School - </title>
+    <title>Light Academy School</title>
 
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
@@ -172,49 +172,38 @@
 
                 <div class="col-md-6 col-sm-12">
                     <div class="about-info">
-                        <h2>Start your journey to a better life with online practical courses</h2>
+                        <h2>Enhance Your Language Skills with Expert-Led Courses</h2>
 
                         <figure>
                             <span><i class="fa fa-users"></i></span>
                             <figcaption>
-                                <h3>Professional Trainers</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint ipsa voluptatibus.</p>
+                                <h3>Experienced Instructors</h3>
+                                <p>Our courses are taught by seasoned language professionals committed to your success.
+                                </p>
                             </figcaption>
                         </figure>
 
                         <figure>
                             <span><i class="fa fa-certificate"></i></span>
                             <figcaption>
-                                <h3>International Certifications</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint ipsa voluptatibus.</p>
+                                <h3>Globally Recognized Certifications</h3>
+                                <p>Earn certificates that are recognized worldwide to boost your career prospects.</p>
                             </figcaption>
                         </figure>
 
                         <figure>
                             <span><i class="fa fa-bar-chart-o"></i></span>
                             <figcaption>
-                                <h3>Free for 3 months</h3>
-                                <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sint ipsa voluptatibus.</p>
+                                <h3>Flexible Learning Options</h3>
+                                <p>Access our courses at your own pace, with options to learn online or in-person.</p>
                             </figcaption>
                         </figure>
                     </div>
                 </div>
 
                 <div class="col-md-offset-1 col-md-4 col-sm-12">
-                    <div class="entry-form">
-                        <form action="#" method="post">
-                            <h2>Signup today</h2>
-                            <input type="text" name="full name" class="form-control" placeholder="Full name"
-                                required="">
-
-                            <input type="email" name="email" class="form-control"
-                                placeholder="Your email address" required="">
-
-                            <input type="password" name="password" class="form-control" placeholder="Your password"
-                                required="">
-
-                            <button class="submit-btn form-control" id="form-submit">Get started</button>
-                        </form>
+                    <div class="video-container">
+                        <video src="{{ asset('videos/video-location-place.mp4') }}" controls></video>
                     </div>
                 </div>
 
@@ -615,10 +604,13 @@
 
                     </form>
                 </div>
-
                 <div class="col-md-6 col-sm-12">
-                    <div class="contact-image">
-                        <img src="images/contact-image.jpg" class="img-responsive" alt="Smiling Two Girls">
+                    <div class="google-map">
+                        <iframe
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2613.2579783006727!2d-5.000299726553552!3d34.03372205941753!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd9f8b40e568e5eb%3A0x1d2cf2c78fbb98b2!2s5%20Av.%20Mohammed%20Zerktouni%2C%20F%C3%A8s%2030050!5e1!3m2!1sen!2sma!4v1724939813605!5m2!1sen!2sma"
+                            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
+
                     </div>
                 </div>
 
@@ -635,24 +627,20 @@
                 <div class="col-md-4 col-sm-6">
                     <div class="footer-info">
                         <div class="section-title">
-                            <h2>Headquarter</h2>
+                            <h2>Address</h2>
                         </div>
                         <address>
-                            <p>1800 dapibus a tortor pretium,<br> Integer nisl dui, ABC 12000</p>
+                            <p>
+                                Rue Mohammed 5 a cote des 4 coins,<br> Immeuble espace Fes 1er etage</p>
                         </address>
 
                         <ul class="social-icon">
-                            <li><a href="#" class="fa fa-facebook-square" attr="facebook icon"></a></li>
-                            <li><a href="#" class="fa fa-twitter"></a></li>
-                            <li><a href="#" class="fa fa-instagram"></a></li>
+                            <li><a href="https://www.facebook.com/share/dzFGPWrzao4qsnwT/?mibextid=qi2Omg"
+                                    class="fa fa-facebook-square" attr="facebook icon"></a></li>
+                            <li><a href="https://wa.me/0639286523" class="fa fa-whatsapp"></a></li>
+                            <li><a href="https://www.instagram.com/lightacademy_school/" class="fa fa-instagram"></a>
+                            </li>
                         </ul>
-
-                        <div class="copyright-text">
-                            <p>Copyright &copy; 2018 Company</p>
-                            <p>Design: <a rel="nofollow" href="http://templatemo.com" title="html5 templates"
-                                    target="_parent">Template Mo</a></p>
-                            <p>Distribution: <a href="https://themewagon.com/">ThemeWagon</a></p>
-                        </div>
                     </div>
                 </div>
 
@@ -662,19 +650,11 @@
                             <h2>Contact Info</h2>
                         </div>
                         <address>
-                            <p>+65 2244 1100, +66 1800 1100</p>
-                            <p><a href="mailto:youremail.com">hello@youremail.co</a></p>
+                            <p>(+212) 639286523</p>
+                            <p><a href="mailto:{{ env('APP_MAIL ') }}">{{ env('APP_MAIL') }}</a></p>
                         </address>
 
-                        <div class="footer_menu">
-                            <h2>Quick Links</h2>
-                            <ul>
-                                <li><a href="#">Career</a></li>
-                                <li><a href="#">Investor</a></li>
-                                <li><a href="#">Terms & Conditions</a></li>
-                                <li><a href="#">Refund Policy</a></li>
-                            </ul>
-                        </div>
+
                     </div>
                 </div>
 
