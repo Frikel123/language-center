@@ -11,15 +11,11 @@ class RedirectIfAuthenticated
     public function handle(Request $request, Closure $next)
     {
         $user = Auth::user();
-
-        if ($user) {
-            if ($user->is_admin) {
-                return redirect('/dashh');
-            }
-
+        
+        if (!$user || !$user->is_admin) {
             return redirect('/');
         }
-
         return $next($request);
+
     }
 }

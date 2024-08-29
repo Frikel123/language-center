@@ -17,32 +17,31 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        $credentials = $request->only('email', 'password');
-    
+        $credentials = $request->validate(
+            [
+                'email' => 'required|email',
+                'password' => 'required|min:8|max:20|string',
+            ]
+        );
+
+
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            
-            if (Hash::needsRehash($user->password)) {
-                $user->password = Hash::make($request->input('password'));
-                $user->save();
+            if (!$user->is_admin) {
+                return redirect('/');
             }
-    
-            if ($user->is_admin) {
-                return redirect('/dashh');
-            }
-    
-            return redirect('/');
+            return redirect()->route('dashboard');
         }
-    
+
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ]);
     }
-    
+
 
     public function logout()
     {
         Auth::logout();
-        return redirect('/login');
+        return redirect()->route('login');
     }
 }
