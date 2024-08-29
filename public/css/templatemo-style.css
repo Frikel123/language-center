@@ -304,12 +304,12 @@ section {
 }
 
   .custom-navbar .nav li a:hover {
-    background-color: #29ca8e;
+    background-color: #5e67aa;
     color: #ffffff;
 }
 
   .custom-navbar .nav li.active > a {
-    background-color: #29ca8e;
+    background-color: #5e67aa;
     color: #ffffff;
 }
 
@@ -578,7 +578,7 @@ section {
 }
 
 .courses-price.free span {
-    background: #3f51b5;
+    background: #3e55a3;
 }
 
 /*---------------------------------------
