@@ -10,21 +10,14 @@ class UpdateUserPasswordSeeder extends Seeder
 {
     public function run()
     {
-        // Define the email and password
         $email = 'mohamed@gmail.com';
-        $password = '12345678';
-
-        // Find the user by email
-        $user = User::where('email', $email)->first();
-        
-        if ($user) {
-            // Hash the password and update the user record
-            $user->password = Hash::make($password);
-            $user->save();
-
-            $this->command->info("Password for user with email {$email} has been updated successfully.");
-        } else {
-            $this->command->error("User with email {$email} not found.");
-        }
+        $password = Hash::make('12345678');
+        $name = 'mohammed';
+        User::create([
+            'name' => $name,
+            'email' => $email,
+            'password' => $password,
+            'is_admin' => 1
+        ]);
     }
 }
