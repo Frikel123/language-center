@@ -3,6 +3,7 @@
 use Illuminate\Support\Str;
 
 return [
+    
 
     /*
     |--------------------------------------------------------------------------
@@ -17,6 +18,9 @@ return [
     |            "memcached", "redis", "dynamodb", "array"
     |
     */
+    'driver' => env('SESSION_DRIVER', 'file'),
+'cookie' => env('SESSION_COOKIE', 'laravel_session'),
+
 
     'driver' => env('SESSION_DRIVER', 'database'),
 
