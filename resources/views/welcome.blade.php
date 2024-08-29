@@ -49,7 +49,9 @@
                 </button>
 
                 <!-- lOGO TEXT HERE -->
-                <a href="#" class="navbar-brand">Known</a>
+                <a href="{{ url('/') }}" class="navbar-brand">
+                    <img src="{{ asset('images/logo.png') }}" alt="Logo" style="height: 120px;margin-top: -40px"  width="120px"/>
+                </a>
             </div>
 
             <!-- MENU LINKS -->
@@ -64,7 +66,7 @@
                 </ul>
 
                 <ul class="nav navbar-nav navbar-right">
-                    <li><a href="#"><i class="fa fa-phone"></i> +212 639 286 523</a></li>
+                    <li><a href="https://wa.me/212639286523"><i class="fa fa-phone"></i> +212 639 286 523</a></li>
                 </ul>
             </div>
 
