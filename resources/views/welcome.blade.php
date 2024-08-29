@@ -48,9 +48,15 @@
                     <span class="icon icon-bar"></span>
                 </button>
 
+<<<<<<< HEAD
                 <!-- lOGO TEXT HERE -->
                 <a href="#" class="navbar-brand">Known</a>
             </div>
+=======
+                    <!-- lOGO TEXT HERE -->
+                    <a href="#" class="navbar-brand">LIGHT ACADEMY</a>
+               </div>
+>>>>>>> dbde7c9 (migration)
 
             <!-- MENU LINKS -->
             <div class="collapse navbar-collapse">
