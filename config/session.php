@@ -22,6 +22,7 @@ return [
 'cookie' => env('SESSION_COOKIE', 'laravel_session'),
 
 
+
     'driver' => env('SESSION_DRIVER', 'database'),
 
     /*
