@@ -17,8 +17,6 @@ class CreateSessionsTable extends Migration
             $table->string('user_agent')->nullable();
         });
     }
-    
-    
 
     public function down()
     {

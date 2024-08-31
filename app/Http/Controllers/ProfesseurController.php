@@ -21,23 +21,36 @@ class ProfesseurController extends Controller
 
     public function store(Request $request)
     {
-        $validatedData = $request->validate([
+        // Validate incoming request
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'cin' => 'required|string|unique:professeurs',
-            'tel' => 'required|string',
-            'email' => 'required|email|unique:professeurs',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cin' => 'required|string|max:255|unique:professeurs',
+            'tel' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:professeurs',
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-
+    
+        // Handle file upload if there is an image
         if ($request->hasFile('image')) {
-            $validatedData['image'] = $request->file('image')->store('images', 'public');
+            $imagePath = $request->file('image')->store('images', 'public');
+            $validated['image'] = $imagePath;
+        } else {
+            // Set to null if no image is uploaded
+            $validated['image'] = null;
         }
-
-        Professeur::create($validatedData);
-
+    
+        // Create a new Professeur record
+        Professeur::create($validated);
+    
+        // Redirect back with a success message
         return redirect()->route('professeurs.index')->with('success', 'Professeur created successfully.');
     }
 
+
+    public function show(Professeur $professeur)
+    {
+        return view('professeurs.show', compact('professeur'));
+    }
 
     public function edit(Professeur $professeur)
     {
@@ -46,29 +59,26 @@ class ProfesseurController extends Controller
 
     public function update(Request $request, Professeur $professeur)
     {
-        $validatedData = $request->validate([
+        $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'cin' => 'required|string|unique:professeurs,cin,' . $professeur->id,
-            'tel' => 'required|string',
-            'email' => 'required|email|unique:professeurs,email,' . $professeur->id,
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048',
+            'cin' => 'required|string|max:255|unique:professeurs,cin,' . $professeur->id,
+            'tel' => 'required|string|max:255',
+            'email' => 'required|email|max:255|unique:professeurs,email,' . $professeur->id,
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-
 
         if ($request->hasFile('image')) {
             if ($professeur->image) {
                 Storage::disk('public')->delete($professeur->image);
             }
-
-            $validatedData['image'] = $request->file('image')->store('images', 'public');
+            $imagePath = $request->file('image')->store('images', 'public');
+            $validated['image'] = $imagePath;
         }
 
-
-        $professeur->update($validatedData);
+        $professeur->update($validated);
 
         return redirect()->route('professeurs.index')->with('success', 'Professeur updated successfully.');
     }
-
 
     public function destroy(Professeur $professeur)
     {
@@ -77,6 +87,7 @@ class ProfesseurController extends Controller
         }
 
         $professeur->delete();
+
         return redirect()->route('professeurs.index')->with('success', 'Professeur deleted successfully.');
     }
 }

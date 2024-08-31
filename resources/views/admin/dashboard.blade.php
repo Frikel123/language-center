@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard</title>
-    @vite(['resources/scss/app.scss', 'resources/js/app.js'])
+    <title> Light Academy </title>
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo.png') }}">
+    
+     @vite(['resources/scss/app.scss', 'resources/js/app.js'])
 
     <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}" />
 </head>
@@ -19,7 +21,7 @@
             <br><br><br>
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">cours</a>
+                    <a class="nav-link" href="{{ route('cours.index') }}">cours</a>
                 </li>
 
                 <li class="nav-item">
