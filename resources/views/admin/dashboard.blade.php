@@ -31,7 +31,7 @@
                 </li>
 
                 <li class="nav-item">
-                    <a class="nav-link" href="#">admin</a>
+                    <a class="nav-link" href="{{ route('admin.index') }}">admin</a>
                 </li>
             </ul>
         </div>
