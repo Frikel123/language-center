@@ -20,6 +20,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
     })->name('dashboard');
     Route::resource('professeurs', ProfesseurController::class);
     Route::resource('groups', GroupController::class);
-    Route::resource('admin', AdminController::class);
+    Route::resource('admins', AdminController::class);
     Route::resource('cours', CoursController::class);
 });

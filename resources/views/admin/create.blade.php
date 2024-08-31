@@ -5,7 +5,7 @@
 @section('content')
     <div class="container">
         <h2>Add Admin</h2>
-        <form action="{{ route('admin.store') }}" method="POST">
+        <form action="{{ route('admins.store') }}" method="POST">
             @csrf
             <div class="form-group">
                 <label for="name">Name</label>

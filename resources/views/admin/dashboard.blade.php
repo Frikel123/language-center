@@ -33,12 +33,14 @@
                     </a>
                 </li>
                 <li class="nav-item mb-3">
-                    <a class="nav-link text-white @if (Request::is('groups/*') || Route::is('groups.index')) active @endif" href="#">
+                    <a class="nav-link text-white @if (Request::is('groups/*') || Route::is('groups.index')) active @endif"
+                        href="{{ route('groups.index') }}">
                         <i class="bi bi-people me-2"></i> Groupes
                     </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link text-white @if (Request::is('admins/*') || Route::is('admins.index')) active @endif" href="#">
+                    <a class="nav-link text-white @if (Request::is('admins/*') || Route::is('admins.index')) active @endif"
+                        href="{{ route('admins.index') }}">
                         <i class="bi bi-shield-lock me-2"></i> Admin
                     </a>
                 </li>
