@@ -6,7 +6,7 @@ use App\Http\Controllers\ProfesseurController;
 
 Route::get('/', function () {
     return view('welcome');
-});
+})->name('home');
 
 
 
@@ -21,6 +21,5 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', function () {
         return view('admin.dashboard');
     })->name('dashboard');
+    Route::resource('professeurs', ProfesseurController::class);
 });
-
-Route::resource('professeurs', ProfesseurController::class);

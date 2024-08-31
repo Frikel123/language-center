@@ -5,8 +5,6 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 
 class LoginController extends Controller
 {
@@ -24,12 +22,12 @@ class LoginController extends Controller
             ]
         );
 
-
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
-            if (!$user->is_admin) {
+            if (!$user) {
                 return redirect('/');
             }
+
             return redirect()->route('dashboard');
         }
 
@@ -39,9 +37,10 @@ class LoginController extends Controller
     }
 
 
+
     public function logout()
     {
         Auth::logout();
-        return redirect()->route('login');
+        return redirect()->route('home');
     }
 }
