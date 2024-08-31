@@ -5,7 +5,7 @@
 @section('content')
     <div class="container">
         <h2>Edit Professeur</h2>
-        <form action="{{ route('professeurs.update', $professeur) }}" method="POST">
+        <form action="{{ route('professeurs.update', $professeur) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -23,6 +23,13 @@
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" name="email" id="email" class="form-control" value="{{ $professeur->email }}" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Profile Image</label>
+                <input type="file" name="image" id="image" class="form-control">
+                @if($professeur->image)
+                    <img src="{{ asset('storage/' . $professeur->image) }}" alt="{{ $professeur->name }}" width="100">
+                @endif
             </div>
             <button type="submit" class="btn btn-primary">Update</button>
         </form>

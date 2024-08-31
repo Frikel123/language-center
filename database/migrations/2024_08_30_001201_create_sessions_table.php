@@ -13,10 +13,12 @@ class CreateSessionsTable extends Migration
             $table->unsignedInteger('user_id')->nullable();
             $table->text('payload');
             $table->integer('last_activity');
-            $table->ipAddress('ip_address')->nullable(); // Assurez-vous que cette colonne est incluse
-            $table->string('user_agent')->nullable(); // Assurez-vous que cette colonne est incluse
+            $table->ipAddress('ip_address')->nullable();
+            $table->string('user_agent')->nullable();
         });
     }
+    
+    
 
     public function down()
     {

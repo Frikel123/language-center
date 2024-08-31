@@ -12,6 +12,7 @@
         <table class="table">
             <thead>
                 <tr>
+                    <th>Image</th>
                     <th>Name</th>
                     <th>CIN</th>
                     <th>Tel</th>
@@ -22,6 +23,11 @@
             <tbody>
                 @foreach($professeurs as $professeur)
                     <tr>
+                        <td>
+                            @if($professeur->image)
+                                <img src="{{ asset('storage/' . $professeur->image) }}" alt="{{ $professeur->name }}" width="50">
+                            @endif
+                        </td>
                         <td>{{ $professeur->name }}</td>
                         <td>{{ $professeur->cin }}</td>
                         <td>{{ $professeur->tel }}</td>

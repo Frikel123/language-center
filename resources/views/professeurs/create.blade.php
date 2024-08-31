@@ -5,7 +5,7 @@
 @section('content')
     <div class="container">
         <h2>Add Professeur</h2>
-        <form action="{{ route('professeurs.store') }}" method="POST">
+        <form action="{{ route('professeurs.store') }}" method="POST" enctype="multipart/form-data">
             @csrf
             <div class="form-group">
                 <label for="name">Name</label>
@@ -22,6 +22,10 @@
             <div class="form-group">
                 <label for="email">Email</label>
                 <input type="email" name="email" id="email" class="form-control" required>
+            </div>
+            <div class="form-group">
+                <label for="image">Profile Image</label>
+                <input type="file" name="image" id="image" class="form-control">
             </div>
             <button type="submit" class="btn btn-primary">Save</button>
         </form>
