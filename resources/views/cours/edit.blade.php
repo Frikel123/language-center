@@ -5,30 +5,30 @@
 @section('content')
     <div class="container">
         <h2>Edit Cours</h2>
-        <a href="{{ route('cours.index') }}" class="btn btn-secondary mb-3">Back to List</a>
-        
+
         <form action="{{ route('cours.update', $cours) }}" method="POST">
             @csrf
             @method('PUT')
-            <div class="form-group">
+            <div class="form-group mt-4">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" class="form-control" value="{{ $cours->title }}" required>
             </div>
-            <div class="form-group">
+            <div class="form-group mt-4">
                 <label for="description">Description</label>
                 <textarea id="description" name="description" class="form-control">{{ $cours->description }}</textarea>
             </div>
-            <div class="form-group">
+            <div class="form-group mt-4">
                 <label for="professeur_id">Professeur</label>
                 <select id="professeur_id" name="professeur_id" class="form-control">
-                    @foreach($professeurs as $professeur)
-                        <option value="{{ $professeur->id }}" {{ $cours->professeur_id == $professeur->id ? 'selected' : '' }}>
+                    @foreach ($professeurs as $professeur)
+                        <option value="{{ $professeur->id }}"
+                            {{ $cours->professeur_id == $professeur->id ? 'selected' : '' }}>
                             {{ $professeur->name }}
                         </option>
                     @endforeach
                 </select>
             </div>
-            <button type="submit" class="btn btn-primary">Update</button>
+            <button type="submit" class="btn btn-primary mt-4">Update</button>
         </form>
     </div>
 @endsection

@@ -25,9 +25,8 @@ class LoginController extends Controller
         if (Auth::attempt($credentials)) {
             $user = Auth::user();
             if (!$user) {
-                return redirect('/');
+                return redirect()->route('home');
             }
-
             return redirect()->route('dashboard');
         }
 
