@@ -26,6 +26,8 @@
                         <td>
                             @if($professeur->image)
                                 <img src="{{ asset('storage/' . $professeur->image) }}" alt="{{ $professeur->name }}" width="50">
+                            @else
+                                <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image" width="50">
                             @endif
                         </td>
                         <td>{{ $professeur->name }}</td>
