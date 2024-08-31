@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfesseurController;
+use App\Http\Controllers\CoursController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 
@@ -21,6 +22,7 @@ Route::post('/login', [LoginController::class, 'login']);
         return view('admin.dashboard');
     });
     Route::resource('professeurs', ProfesseurController::class);
+    Route::resource('cours', CoursController::class);
 
 
 // Route::middleware(['auth', 'admin'])->group(function () {

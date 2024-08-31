@@ -1,0 +1,32 @@
+@extends('admin.dashboard')
+
+@section('content')
+<div class="container">
+    <h1>Ajouter un cours</h1>
+
+    <form action="{{ route('cours.store') }}" method="POST">
+        @csrf
+
+        <div class="mb-3">
+            <label for="title" class="form-label">Titre</label>
+            <input type="text" name="title" id="title" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea name="description" id="description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label for="professeur_id" class="form-label">Professeur</label>
+            <select name="professeur_id" id="professeur_id" class="form-control" required>
+                @foreach($professeurs as $professeur)
+                    <option value="{{ $professeur->id }}">{{ $professeur->name }}</option>
+                @endforeach
+            </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary">Ajouter</button>
+    </form>
+</div>
+@endsection

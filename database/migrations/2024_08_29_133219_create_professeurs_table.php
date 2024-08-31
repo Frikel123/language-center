@@ -13,10 +13,7 @@ return new class extends Migration
     {
         Schema::create('professeurs', function (Blueprint $table) {
             $table->id();
-<<<<<<< HEAD
             
-=======
->>>>>>> 8802dc7765726fe7f48e44b714f8e9d7959247e5
             $table->string('name');
             $table->string('cin')->unique();
             $table->string('tel'); 

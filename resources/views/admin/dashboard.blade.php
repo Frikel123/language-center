@@ -19,7 +19,7 @@
             <br><br><br>
             <ul class="nav flex-column">
                 <li class="nav-item">
-                    <a class="nav-link" href="#">cours</a>
+                    <a class="nav-link" href="{{ route('cours.index') }}">cours</a>
                 </li>
 
                 <li class="nav-item">
