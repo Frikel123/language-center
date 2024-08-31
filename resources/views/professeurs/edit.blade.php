@@ -3,7 +3,7 @@
 @section('title', 'Edit Professeur')
 
 @section('content')
-    <div class="container">
+    <div class="container" >
         <h2>Edit Professeur</h2>
         <form action="{{ route('professeurs.update', $professeur) }}" method="POST" enctype="multipart/form-data">
             @csrf
