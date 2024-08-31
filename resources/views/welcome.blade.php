@@ -3,8 +3,8 @@
 
 <head>
 
-    <title>Light Academy School</title>
-
+    <title> Light Academy </title>
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}" >
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=Edge">
     <meta name="description"
