@@ -304,13 +304,14 @@ section {
 }
 
 .custom-navbar .nav li a:hover {
-    background-color: #5e67aa;
-    color: #ffffff;
+    color: #5e67aa;
+    font-weight: bold;
 }
 
 .custom-navbar .nav li.active > a {
-    background-color: #5e67aa;
-    color: #ffffff;
+    color: #5e67aa;
+    font-weight: bold;
+
 }
 
 .custom-navbar .navbar-toggle {
