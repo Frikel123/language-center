@@ -303,12 +303,12 @@ section {
     background-color: transparent;
 }
 
-  .custom-navbar .nav li a:hover {
+.custom-navbar .nav li a:hover {
     background-color: #5e67aa;
     color: #ffffff;
 }
 
-  .custom-navbar .nav li.active > a {
+.custom-navbar .nav li.active > a {
     background-color: #5e67aa;
     color: #ffffff;
 }
@@ -464,6 +464,8 @@ section {
 
 .team-image img {
     width: 100%;
+    height: 300px;
+    object-fit: cover;
 }
 
 .team-thumb .social-icon {
@@ -939,15 +941,14 @@ footer .social-icon {
         font-weight: 600;
     }
 
-
     .custom-navbar .navbar-brand {
-      margin-top:-10px;
+        margin-top: -10px;
     }
-    .custom-navbar .navbar-brand img{
-      margin-top: -10px;
-      padding: 5px 0;
+    .custom-navbar .navbar-brand img {
+        margin-top: -10px;
+        padding: 5px 0;
     }
-    
+
     .custom-navbar .nav li a,
     .top-nav-collapse .nav li a {
         color: #575757;

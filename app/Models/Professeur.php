@@ -13,6 +13,7 @@ class Professeur extends Model
         'cin',
         'tel',
         'email',
+        'image'
     ];
 
     /**

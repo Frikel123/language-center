@@ -3,7 +3,7 @@
 @section('title', 'Edit Professeur')
 
 @section('content')
-    <div class="container">
+    <div class="container" >
         <h2>Edit Professeur</h2>
         <a href="{{ route('professeurs.index') }}" class="btn btn-secondary mb-3">Back to List</a>
         
