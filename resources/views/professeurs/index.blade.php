@@ -1,4 +1,4 @@
-@extends('admin.dashboard')
+@extends('layouts.admin.app')
 
 @section('title', 'Professeurs')
 
@@ -56,3 +56,4 @@
         </div>
     </div>
 @endsection
+

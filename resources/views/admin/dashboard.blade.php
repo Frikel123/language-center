@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 <!DOCTYPE html>
 <html lang="en">
 
@@ -88,3 +89,11 @@
 </body>
 
 </html>
+=======
+@extends('layouts.admin.app')
+@section('title','Dachboard')
+@section('content')
+
+
+@endsection
+>>>>>>> daschbord
