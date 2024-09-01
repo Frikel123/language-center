@@ -27,13 +27,12 @@
                     <td>{{ $cour->title }}</td>
                     <td>{{ $cour->description }}</td>
                     <td>{{ $cour->professeur->name }}</td>
-                    <td>
-                        <a href="{{ route('cours.edit', $cour->id) }}" class="btn btn-warning">Modifier</a>
-                        <form action="{{ route('cours.destroy', $cour->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?');">Supprimer</button>
-                        </form>
+                    <td >
+                        <a class="btn-sm btn-success"
+                        href="{{ route('cours.edit', $cour->id) }}"><i class="fa-solid fa-pen-to-square" ></i></a>
+            
+                        <a class="btn-sm btn-danger"
+                                                href="{{ route('cours.destroy', $cour->id) }}" onclick="return confirm('voulez vous supprimer ce enregistrement?')"><i class="fa-solid fa-trash" ></i></a>
                     </td>
                 </tr>
             @endforeach
