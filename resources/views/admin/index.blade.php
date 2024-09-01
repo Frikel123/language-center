@@ -5,7 +5,7 @@
 @section('content')
     <div class="container">
         <h2>Admin</h2>
-        <a href="{{ route('admin.create') }}" class="btn btn-primary mb-3">Add Admin</a>
+        <a href="{{ route('admins.create') }}" class="btn btn-primary mb-3">Add Admin</a>
         @if(session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
@@ -21,12 +21,12 @@
             <tbody>
                 @foreach($admins as $admin)
                     <tr>
-                        
+                    
                         <td>{{ $admin->name }}</td>
                         <td>{{ $admin->email }}</td>
                         <td>
-                            <a href="{{ route('admin.edit', $admin) }}" class="btn btn-warning">Edit</a>
-                            <form action="{{ route('admin.destroy', $admin) }}" method="POST" style="display:inline;">
+                            <a href="{{ route('admins.edit', $admin) }}" class="btn btn-warning">Edit</a>
+                            <form action="{{ route('admins.destroy', $admin) }}" method="POST" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Delete</button>

@@ -10,7 +10,7 @@ class ProfesseurController extends Controller
 {
     public function index()
     {
-        $professeurs = Professeur::all();
+        $professeurs = Professeur::paginate(4);
         return view('professeurs.index', compact('professeurs'));
     }
 
@@ -30,19 +30,15 @@ class ProfesseurController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
     
-        // Handle file upload if there is an image
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images', 'public');
             $validated['image'] = $imagePath;
         } else {
-            // Set to null if no image is uploaded
             $validated['image'] = null;
         }
     
-        // Create a new Professeur record
         Professeur::create($validated);
     
-        // Redirect back with a success message
         return redirect()->route('professeurs.index')->with('success', 'Professeur created successfully.');
     }
 
