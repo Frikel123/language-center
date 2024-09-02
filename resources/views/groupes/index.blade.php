@@ -4,39 +4,36 @@
 
 @section('content')
     <div class="container">
-        <h2>Professeurs</h2>
-        <a href="{{ route('professeurs.create') }}" class="btn btn-primary mb-3">Add Professeur</a>
-        @if(session('success'))
+        <div class="d-flex justify-content-between align-items-center mb-4">
+
+            <h2>Groupes</h2>
+            <a href="{{ route('groups.create') }}" class="btn btn-primary mb-3 d-block">Add Group</a>
+        </div>
+        @if (session('success'))
             <div class="alert alert-success">{{ session('success') }}</div>
         @endif
         <table class="table">
             <thead>
                 <tr>
-                    <th>Image</th>
                     <th>Name</th>
-                    <th>CIN</th>
-                    <th>Tel</th>
-                    <th>Email</th>
-                    <th>Actions</th>
+                    <th>Capacite</th>
+                    <th>Date Debut</th>
+                    <th>Date Fin</th>
+                    <th>Professeur</th>
+                    <th></th>
                 </tr>
             </thead>
             <tbody>
-                @foreach($professeurs as $professeur)
+                @foreach ($groupes as $groupe)
                     <tr>
+                        <td>{{ $groupe->name }}</td>
+                        <td>{{ $groupe->capacite }}</td>
+                        <td>{{ $groupe->date_debut }}</td>
+                        <td>{{ $groupe->date_fin }}</td>
+                        <td>{{ $groupe->professeur->name }}</td>
                         <td>
-                            @if($professeur->image)
-                                <img src="{{ asset('storage/' . $professeur->image) }}" alt="{{ $professeur->name }}" width="50">
-                            @else
-                                <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image" width="50">
-                            @endif
-                        </td>
-                        <td>{{ $professeur->name }}</td>
-                        <td>{{ $professeur->cin }}</td>
-                        <td>{{ $professeur->tel }}</td>
-                        <td>{{ $professeur->email }}</td>
-                        <td>
-                            <a href="{{ route('professeurs.edit', $professeur) }}" class="btn btn-warning">Edit</a>
-                            <form action="{{ route('professeurs.des troy', $professeur) }}" method="POST" style="display:inline;">
+                            <a href="{{ route('groups.edit', $groupe) }}" class="btn btn-warning">Edit</a>
+                            <form action="{{ route('groups.destroy', $groupe) }}" method="POST" style="display:inline;">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Delete</button>
@@ -46,5 +43,9 @@
                 @endforeach
             </tbody>
         </table>
+
+        <div class="mt-4">
+            {{ $groupes->links() }}
+        </div>
     </div>
 @endsection

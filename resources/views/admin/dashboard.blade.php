@@ -1,19 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Light Academy</title>
-    <link rel="icon" type="image/png" sizes="32x32" href="{{ asset('images/logo.png') }}">
-
-    @vite(['resources/scss/app.scss', 'resources/js/app.js'])
-
-    <link rel="stylesheet" href="{{ asset('css/dashboard.css') }}" />
-</head>
-
-<body class="bg-light">
-    <!-- Sidebar -->
+@extends('layouts.admin.app')
+@section('title','Dachboard')
+@section('content')
 
 
     <nav class="sidebar bg-dark text-white vh-100 position-fixed">

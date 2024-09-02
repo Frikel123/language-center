@@ -10,7 +10,7 @@ class ProfesseurController extends Controller
 {
     public function index()
     {
-        $professeurs = Professeur::paginate(4);
+        $professeurs = Professeur::paginate(env('APP_PAGINSTION_NUMBER'));
         return view('professeurs.index', compact('professeurs'));
     }
 
@@ -29,16 +29,16 @@ class ProfesseurController extends Controller
             'email' => 'required|email|max:255|unique:professeurs',
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
-    
+
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images', 'public');
             $validated['image'] = $imagePath;
         } else {
             $validated['image'] = null;
         }
-    
+
         Professeur::create($validated);
-    
+
         return redirect()->route('professeurs.index')->with('success', 'Professeur created successfully.');
     }
 

@@ -311,7 +311,6 @@ section {
 .custom-navbar .nav li.active > a {
     color: #5e67aa;
     font-weight: bold;
-
 }
 
 .custom-navbar .navbar-toggle {
@@ -1009,5 +1008,115 @@ footer .social-icon {
         max-height: 100%;
         width: inherit;
         height: inherit;
+    }
+}
+
+/* FAQ Section Styles */
+
+.faq {
+    background-color: #f7f7f7;
+    padding: 50px 0;
+}
+
+.faq-title {
+    font-size: 36px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+}
+
+.faq-description {
+    font-size: 18px;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.accordion {
+    background-color: #fff;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+}
+
+.accordion-item {
+    border-bottom: 1px solid #ddd;
+    margin-bottom: 20px;
+}
+
+.accordion-item:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.accordion-header {
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+.accordion-button {
+    background-color: #fff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.accordion-button:focus {
+    outline: none;
+}
+
+.accordion-button::after {
+    content: "\f107";
+    font-family: "FontAwesome";
+    font-size: 18px;
+    margin-left: 10px;
+    transition: all 0.3s ease;
+}
+
+.accordion-button.collapsed::after {
+    content: "\f108";
+}
+
+.accordion-collapse {
+    margin-top: 10px;
+}
+
+.accordion-body {
+    font-size: 18px;
+    color: #666;
+    padding: 20px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+    .faq {
+        padding: 20px 0;
+    }
+    .faq-title {
+        font-size: 24px;
+    }
+    .faq-description {
+        font-size: 16px;
+    }
+    .accordion {
+        padding: 10px;
+    }
+    .accordion-item {
+        margin-bottom: 10px;
+    }
+    .accordion-header {
+        font-size: 18px;
+    }
+    .accordion-button {
+        padding: 5px 10px;
+    }
+    .accordion-body {
+        padding: 10px;
     }
 }
