@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Groupe;
+use App\Models\Professeur;
 use Illuminate\Http\Request;
 
 class GroupController extends Controller
@@ -11,7 +13,8 @@ class GroupController extends Controller
      */
     public function index()
     {
-        //
+        $groupes = Groupe::with('professeur')->paginate(env('APP_PAGINSTION_NUMBER'));
+        return view('groupes.index', compact('groupes'));
     }
 
     /**
@@ -19,7 +22,8 @@ class GroupController extends Controller
      */
     public function create()
     {
-        //
+        $professeurs = Professeur::all();
+        return view('groupes.create', compact('professeurs'));
     }
 
     /**
@@ -27,7 +31,17 @@ class GroupController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'capacite' => 'required|integer|min:1',
+            'date_debut' => 'required|date',
+            'date_fin' => 'required|date',
+            'professeur_id' => 'required|exists:professeurs,id',
+        ]);
+
+        Groupe::create($validatedData);
+
+        return redirect()->route('groups.index')->with('success', 'Group created successfully.');
     }
 
     /**
@@ -41,9 +55,11 @@ class GroupController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
-    public function edit(string $id)
+    public function edit(String $id)
     {
-        //
+        $professeurs = Professeur::all();
+        $group = Groupe::findOrFail($id);
+        return view('groupes.edit', compact('group', 'professeurs'));
     }
 
     /**
@@ -51,7 +67,17 @@ class GroupController extends Controller
      */
     public function update(Request $request, string $id)
     {
-        //
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'capacite' => 'required|integer|min:1',
+            'date_debut' => 'required|date',
+            'date_fin' => 'required|date',
+            'professeur_id' => 'required|exists:professeurs,id',
+        ]);
+
+        $group = Groupe::findOrFail($id);
+        $group->update($validatedData);
+        return redirect()->route('groups.index')->with('success', 'Group updated successfully.');
     }
 
     /**
@@ -59,6 +85,8 @@ class GroupController extends Controller
      */
     public function destroy(string $id)
     {
-        //
+        $group = Groupe::findOrFail($id);
+        $group->delete();
+        return redirect()->route('groups.index')->with('success', 'Group deleted successfully.');
     }
 }

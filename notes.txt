@@ -1,2 +1,6 @@
 website :
     https://www.glssprachenzentrum.ma/about-us/
+
+
+todo:
+    * responsive : home + admin dashboard
