@@ -38,10 +38,9 @@
                         <td>{{ $professeur->cin }}</td>
                         <td>{{ $professeur->tel }}</td>
                         <td>{{ $professeur->email }}</td>
-                        <td>
-                            <a href="{{ route('professeurs.edit', $professeur) }}" class="btn btn-warning">Edit</a>
-                            <form action="{{ route('professeurs.destroy', $professeur) }}" method="POST"
-                                style="display:inline;">
+                        <td class="d-flex align-items-center">
+                            <a href="{{ route('professeurs.edit', $professeur) }}" class="btn btn-warning mr-2">Edit</a>
+                            <form action="{{ route('professeurs.destroy', $professeur) }}" method="POST">
                                 @csrf
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-danger">Delete</button>
@@ -56,4 +55,3 @@
         </div>
     </div>
 @endsection
-

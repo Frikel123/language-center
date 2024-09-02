@@ -6,12 +6,13 @@ use Livewire\Component;
 use Illuminate\Support\Facades\Auth;
 
 class Notification extends Component
-{ public $notifications;
+{
+    public $notifications;
     public $unreadExists;
 
     public function mount()
     {
-        $this->notifications = auth()->user()->unreadNotifications;
+        $this->notifications = Auth::user()->unreadNotifications;
         $this->unreadExists = $this->notifications->count();
     }
 

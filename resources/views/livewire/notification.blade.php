@@ -1,5 +1,4 @@
 <div>
-    {{-- The best athlete wants his opponent at his best. --}}
     <li class="dropdown dropdown-list-toggle">
         <a href="#" data-toggle="dropdown" class="nav-link notification-toggle nav-link-lg beep">
             <i class="far fa-bell"></i>
