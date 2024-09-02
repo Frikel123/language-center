@@ -9,9 +9,6 @@
 <link rel="stylesheet" href="{{asset('assets/modules/bootstrap-daterangepicker/daterangepicker.css')}}">
 <link rel="stylesheet" href="{{asset('assets/modules/bootstrap-colorpicker/dist/css/bootstrap-colorpicker.min.css')}}">
 <link rel="stylesheet" href="{{url('assets/modules/jqvmap/dist/jqvmap.min.css')}}">
-<link rel="stylesheet" href="{{url('assets/modules/summernote/summernote-bs4.css')}}">
-<link rel="stylesheet" href="{{url('assets/modules/owlcarousel2/dist/assets/owl.carousel.min.css')}}">
-<link rel="stylesheet" href="{{url('assets/modules/owlcarousel2/dist/assets/owl.theme.default.min.css')}}">
 <link rel="stylesheet" href="{{url('assets/modules/izitoast/css/iziToast.min.css')}}">
 <link rel="stylesheet" href="{{url('assets/modules/select2/dist/css/select2.min.css')}}">
 <link rel="stylesheet" href="{{url('assets/modules/jquery-selectric/selectric.css')}}">
