@@ -6,7 +6,10 @@
     <div class="container">
         <h2>Edit Cours</h2>
 
-        <form action="{{ route('cours.update', $cours) }}" method="POST">
+        <form action="{{ route('cours.update',
+         $cours) }}" method="POST">
+        <form action="{{ route('professeurs.update', $professeur) }}" method="POST" enctype="multipart/form-data">
+
             @csrf
             @method('PUT')
             <div class="form-group mt-4">

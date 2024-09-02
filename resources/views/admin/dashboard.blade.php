@@ -41,7 +41,13 @@
                 <li class="nav-item">
                     <a class="nav-link text-white @if (Request::is('admins/*') || Route::is('admins.index')) active @endif"
                         href="{{ route('admins.index') }}">
-                        <i class="bi bi-shield-lock me-2"></i> Admin
+                        <i class="bi bi-shield-lock me-2"></i> Admins
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link text-white @if (Request::is('etudiants/*') || Route::is('etudiants.index')) active @endif"
+                        href="{{ route('etudiants.index') }}">
+                        <i class="bi bi-shield-lock me-2"></i> Etudiants
                     </a>
                 </li>
             </ul>

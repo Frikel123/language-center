@@ -31,6 +31,7 @@
                 <label for="image">Image</label>
                 <input type="file" id="image" name="image" class="form-control-file">
             </div>
+            
             <button type="submit" class="btn btn-primary mt-4">Save</button>
         </form>
     </div>

@@ -7,6 +7,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\CoursController;
 use App\Http\Controllers\GroupController;
+use App\Http\Controllers\EtudiantController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 
@@ -21,5 +22,8 @@ Route::middleware(['auth', 'admin'])->group(function () {
         return view('admin.dashboard');
     })->name('dashboard');
     Route::resource('professeurs', ProfesseurController::class);
-    Route::resource('admin', AdminController::class);
+    Route::resource('admins', AdminController::class);
+    Route::resource('cours', CoursController::class);
+    Route::resource('groups', GroupController::class);
+    Route::resource('etudiants', EtudiantController::class);
 });
