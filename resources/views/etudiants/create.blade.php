@@ -4,7 +4,7 @@
 
 @section('content')
     <div class="container">
-        <h2>Add Professeur</h2>
+        <h2>Add Etudiants</h2>
 
         <form action="{{ route('etudiants.store',) }}" method="POST" >
             @csrf
