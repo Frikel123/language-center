@@ -12,13 +12,15 @@
                 <div class="col-md-6 mt-4">
                     <div class="form-group">
                         <label for="name">Name</label>
-                        <input type="text" id="name" name="name" class="form-control" value="{{ old('name') }}" required>
+                        <input type="text" id="name" name="name" class="form-control" value="{{ old('name') }}"
+                            required>
                     </div>
                 </div>
                 <div class="col-md-6 mt-4">
                     <div class="form-group">
                         <label for="cin">CIN</label>
-                        <input type="text" id="cin" name="cin" class="form-control" value="{{ old('cin') }}" required>
+                        <input type="text" id="cin" name="cin" class="form-control" value="{{ old('cin') }}"
+                            required>
                     </div>
                 </div>
             </div>
@@ -27,13 +29,15 @@
                 <div class="col-md-6 mt-4">
                     <div class="form-group">
                         <label for="tel">Tel</label>
-                        <input type="text" id="tel" name="tel" class="form-control" value="{{ old('tel') }}" required>
+                        <input type="text" id="tel" name="tel" class="form-control" value="{{ old('tel') }}"
+                            required>
                     </div>
                 </div>
                 <div class="col-md-6 mt-4">
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" class="form-control" value="{{ old('email') }}" required>
+                        <input type="email" id="email" name="email" class="form-control" value="{{ old('email') }}"
+                            required>
                     </div>
                 </div>
             </div>
@@ -46,11 +50,6 @@
                     </div>
                 </div>
             </div>
-<<<<<<< HEAD
-
-=======
-            
->>>>>>> 74baf21ad88bb296702c28cf998f98b8a4e87bd6
             <button type="submit" class="btn btn-primary mt-4">Save</button>
         </form>
     </div>

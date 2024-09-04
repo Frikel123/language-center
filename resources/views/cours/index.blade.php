@@ -14,72 +14,39 @@
         <div class="table-responsive">
             <table class="table table-striped table-bordered mt-3">
                 <thead class="thead-dark">
-
-    @if(session('success'))
-        <div class="alert alert-success mt-3">{{ session('success') }}</div>
-    @endif
-
-    <table class="table table-bordered mt-3">
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Image</th>
-                <th>Titre</th>
-                <th>Description</th>
-                <th>Professeur</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach($cours as $cour)
-                <tr>
-                    <td>{{ $cour->id }}</td>
-                    <td>
-                            @if($cour->image)
-                                <img src="{{ asset('storage/' . $cour->image) }}" alt="{{ $cour->title }}" width="50">
-                            @else
-                                <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image" width="50">
-                            @endif
-                        </td>
-                    <td>{{ $cour->title }}</td>
-                    <td>{{ $cour->description }}</td>
-                    <td>{{ $cour->professeur->name }}</td>
-                    <td>
-                        <a href="{{ route('cours.edit', $cour->id) }}" class="btn btn-warning">Modifier</a>
-                        <form action="{{ route('cours.destroy', $cour->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?');">Supprimer</button>
-                        </form>
-                    </td>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($cours as $cour)
                     <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Titre</th>
-                        <th scope="col">Description</th>
-                        <th scope="col">Professeur</th>
-                        <th scope="col">Actions</th>
+                        <th>Image</th>
+                        <th>Titre</th>
+                        <th>Description</th>
+                        <th>Professeur</th>
+                        <th>Actions</th>
                     </tr>
                 </thead>
-                <tbody>
+                <tbody id="cours_tbody">
                     @foreach ($cours as $cour)
                         <tr>
-                            <td>{{ $cour->id }}</td>
+                            <td>
+                                @if ($cour->image)
+                                    <img src="{{ Storage::url($cour->image) }}" alt="{{ $cour->title }}" width="50">
+                                @else
+                                    <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image"
+                                        width="50">
+                                @endif
+                            </td>
                             <td>{{ $cour->title }}</td>
                             <td>{{ $cour->description }}</td>
                             <td>{{ $cour->professeur->name }}</td>
                             <td class="d-flex">
-                                <a class="btn btn-success btn-sm mr-2" href="{{ route('cours.edit', $cour->id) }}">
-                                    <i class="fa-solid fa-pen-to-square"></i>
+                                <a class="btn btn-warning btn-sm mr-2" href="{{ route('cours.edit', $cour->id) }}">
+                                    Modifier
                                 </a>
-                                <form action="{{ route('cours.destroy', $cour->id) }}" method="POST" onsubmit="return confirm('Voulez-vous supprimer cet enregistrement?')">
+                                <form action="{{ route('cours.destroy', $cour->id) }}" method="POST"
+                                    onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?');"
+                                    style="display:inline;">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">
-                                        <i class="fa-solid fa-trash"></i>
+                                        Delete
                                     </button>
                                 </form>
                             </td>

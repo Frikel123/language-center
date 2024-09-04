@@ -12,6 +12,7 @@ class Cours extends Model
         'title',
         'description',
         'professeur_id',
+        'image'
     ];
 
     /**

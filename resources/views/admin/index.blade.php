@@ -20,7 +20,7 @@
                     <th>Actions</th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="admins_tbody">
                 @foreach ($admins as $admin)
                     <tr>
 

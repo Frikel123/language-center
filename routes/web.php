@@ -10,6 +10,7 @@ use App\Http\Controllers\EtudiantController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\ProfesseurController;
+use App\Http\Controllers\SearchController;
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
 
@@ -24,9 +25,9 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('cours', CoursController::class);
     Route::resource('groups', GroupController::class);
     Route::resource('etudiants', EtudiantController::class);
+    Route::post('/search', SearchController::class);
 });
 
-Route::post('/contact', [MessageController::class,'store'])->name('contact.store');
+Route::post('/contact', [MessageController::class, 'store'])->name('contact.store');
 Route::resource('/admin/Messages', MessageController::class);
 Route::get('/messages/markAsRead/{id}', [MessageController::class, 'markAsRead'])->name('messages.markAsRead');
-

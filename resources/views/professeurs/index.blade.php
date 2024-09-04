@@ -27,7 +27,7 @@
                                 <th scope="col">Actions</th>
                             </tr>
                         </thead>
-                        <tbody>
+                        <tbody id="professeurs_tbody">
                             @foreach ($professeurs as $professeur)
                                 <tr>
                                     <td>

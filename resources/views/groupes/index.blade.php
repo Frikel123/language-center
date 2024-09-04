@@ -23,7 +23,7 @@
                     <th></th>
                 </tr>
             </thead>
-            <tbody>
+            <tbody id="groups_tbody">
                 @foreach ($groupes as $groupe)
                     <tr>
                         <td>{{ $groupe->name }}</td>

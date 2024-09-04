@@ -13,7 +13,6 @@ class CoursController extends Controller
     {
         $cours = Cours::all();
         return view('cours.index', compact('cours'));
-        
     }
 
     public function create()
@@ -32,13 +31,10 @@ class CoursController extends Controller
             'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,svg|max:2048',
         ]);
 
-        // Handle file upload if there is an image
-        // Handle file upload if there is an image
         if ($request->hasFile('image')) {
             $imagePath = $request->file('image')->store('images', 'public');
             $validated['image'] = $imagePath;
         } else {
-            // Set to null if no image is uploaded
             $validated['image'] = null;
         }
 
@@ -51,7 +47,7 @@ class CoursController extends Controller
 
     public function edit($id)
     {
-       
+
         $cours = Cours::findOrFail($id);
         $professeurs = Professeur::all();
         return view('cours.edit', compact('cours', 'professeurs'));
@@ -85,7 +81,6 @@ class CoursController extends Controller
     {
         $cours = Cours::findOrFail($id);
 
-        // Delete the image file if it exists
         if ($cours->image) {
             Storage::disk('public')->delete($cours->image);
         }
