@@ -1,10 +1,10 @@
 @extends('admin.dashboard')
 
-@section('title', 'Edit Professeur')
+@section('title', 'Edit Admin')
 
 @section('content')
     <div class="container">
-        <h2>Edit Professeur</h2>
+        <h2>Edit Admin</h2>
         <form action="{{ route('admins.update', $admin) }}" method="POST">
             @csrf
             @method('PUT')
