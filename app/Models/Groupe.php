@@ -11,8 +11,8 @@ class Groupe extends Model
     protected $fillable = [
         'name',
         'capacite',
-        'date_d',
-        'date_f',
+        'date_debut',
+        'date_fin',
         'professeur_id',
     ];
 

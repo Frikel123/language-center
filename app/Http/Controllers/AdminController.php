@@ -32,7 +32,7 @@ class AdminController extends Controller
 
         Admin::create($validatedData);
 
-        return redirect()->route('admin.index')->with('success', 'Admin created successfully.');
+        return redirect()->route('admins.index')->with('success', 'Admin created successfully.');
     }
 
 
@@ -52,7 +52,7 @@ class AdminController extends Controller
 
         $admin->update($validatedData);
 
-        return redirect()->route('admin.index')->with('success', 'Admin updated successfully.');
+        return redirect()->route('admins.index')->with('success', 'Admin updated successfully.');
     }
 
 
@@ -61,6 +61,6 @@ class AdminController extends Controller
     {
 
         $admin->delete();
-        return redirect()->route('admin.index')->with('success', 'admin deleted successfully.');
+        return redirect()->route('admins.index')->with('success', 'admin deleted successfully.');
     }
 }

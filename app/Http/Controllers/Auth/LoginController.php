@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\Admin;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -23,10 +24,15 @@ class LoginController extends Controller
         );
 
         if (Auth::attempt($credentials)) {
+            /** @var Admin $user */
             $user = Auth::user();
             if (!$user) {
-                return redirect('/');
+                return redirect()->route('home');
             }
+
+            $user->update([
+                'last_login_at' => now(),
+            ]);
 
             return redirect()->route('dashboard');
         }

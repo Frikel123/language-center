@@ -51,6 +51,7 @@ class CoursController extends Controller
 
     public function edit($id)
     {
+       
         $cours = Cours::findOrFail($id);
         $professeurs = Professeur::all();
         return view('cours.edit', compact('cours', 'professeurs'));

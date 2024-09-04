@@ -14,7 +14,6 @@ class RedirectIfAuthenticated
         if (!Auth::check()) {
             return redirect()->route('home');
         }
-
         return $next($request);
     }
 }

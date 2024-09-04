@@ -1,11 +1,17 @@
 @extends('admin.dashboard')
 
 @section('content')
-<div class="container">
-    <h1>Liste des cours</h1>
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1>Liste des cours</h1>
+            <a href="{{ route('cours.create') }}" class="btn btn-primary d-block">Ajouter un cours</a>
+        </div>
 
-    <a href="{{ route('cours.create') }}" class="btn btn-primary">Ajouter un cours</a>
+        @if (session('success'))
+            <div class="alert alert-success mt-3">{{ session('success') }}</div>
+        @endif
 
+<<<<<<< HEAD
     @if(session('success'))
         <div class="alert alert-success mt-3">{{ session('success') }}</div>
     @endif
@@ -43,9 +49,36 @@
                             <button type="submit" class="btn btn-danger" onclick="return confirm('Êtes-vous sûr de vouloir supprimer ce cours ?');">Supprimer</button>
                         </form>
                     </td>
+=======
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Titre</th>
+                    <th>Description</th>
+                    <th>Professeur</th>
+                    <th>Actions</th>
+>>>>>>> 68bcdf445569ab54c5ffbca292d9a7a9f261c8f3
                 </tr>
-            @endforeach
-        </tbody>
-    </table>
-</div>
+            </thead>
+            <tbody>
+                @foreach ($cours as $cour)
+                    <tr>
+                        <td>{{ $cour->id }}</td>
+                        <td>{{ $cour->title }}</td>
+                        <td>{{ $cour->description }}</td>
+                        <td>{{ $cour->professeur->name }}</td>
+                        <td>
+                            <a class="btn-sm btn-success" href="{{ route('cours.edit', $cour->id) }}"><i
+                                    class="fa-solid fa-pen-to-square"></i></a>
+
+                            <a class="btn-sm btn-danger" href="{{ route('cours.destroy', $cour->id) }}"
+                                onclick="return confirm('voulez vous supprimer ce enregistrement?')"><i
+                                    class="fa-solid fa-trash"></i></a>
+                        </td>
+                    </tr>
+                @endforeach
+            </tbody>
+        </table>
+    </div>
 @endsection
