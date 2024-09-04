@@ -40,9 +40,9 @@
                             <td>{{ $etudiant->date_ins }}</td>
                             <td>{{ $etudiant->tel }}</td>
                             <td>{{ $etudiant->groupe->name ?? 'N/A' }}</td>
-                            <td class="d-flex justify-content-between">
+                            <td class="d-flex justify-content-between align-items-center ">
                                 <a href="{{ route('etudiants.edit', $etudiant) }}" class="btn btn-warning btn-sm">Edit</a>
-                                <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST" style="display:inline;">
+                                <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST" style="display:inline; margin-left:5px">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>

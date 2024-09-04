@@ -12,7 +12,7 @@
         </div>
     </form>
     <ul class="navbar-nav navbar-right">
-        @livewire('notification')
+        {{-- @livewire('notification') --}}
 
         <li class="dropdown ">
             <a href="/" class="nav-link  nav-link-lg" target="_blank"><i class="fa fa-home"></i></a>
@@ -29,7 +29,7 @@
                     <div class="dropdown-title">
                         Logged in {{ \Carbon\Carbon::parse(Auth::user()->last_login_at)->diffForHumans() }}
                     </div>
-                    <a class="dropdown-item has-icon" href="#"><i class="far fa-user"></i> Profile</a>
+                    <a class="dropdown-item has-icon" href="{{route('admins.edit', Auth::user()->id)}}"><i class="far fa-user"></i> Profile</a>
                     <a href="features-activities.html" class="dropdown-item has-icon"><i class="fas fa-bolt"></i>
                         Activities</a>
                     <a href="features-settings.html" class="dropdown-item has-icon"><i class="fas fa-cog"></i> Settings</a>
