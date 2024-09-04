@@ -50,7 +50,6 @@ class EtudiantController extends Controller
 
     public function edit(Etudiant $etudiant)
     {
-        
         $groups = Groupe::all();
         return view('etudiants.edit', compact('etudiant', 'groups'));
     }
