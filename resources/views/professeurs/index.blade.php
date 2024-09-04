@@ -19,6 +19,7 @@
                     <th>CIN</th>
                     <th>Tel</th>
                     <th>Email</th>
+                    <th>Groupe</th>
                     <th>Actions</th>
                 </tr>
             </thead>

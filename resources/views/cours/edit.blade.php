@@ -5,8 +5,17 @@
 @section('content')
     <div class="container">
         <h2>Edit Cours</h2>
+<<<<<<< HEAD
+        <a href="{{ route('cours.index') }}" class="btn btn-secondary mb-3">Back to List</a>
+        
+        <form action="{{ route('cours.update', $cours) }}" method="POST" enctype="multipart/form-data">
+=======
 
-        <form action="{{ route('cours.update', $cours) }}" method="POST">
+        <form action="{{ route('cours.update',
+         $cours) }}" method="POST">
+        <form action="{{ route('professeurs.update', $professeur) }}" method="POST" enctype="multipart/form-data">
+
+>>>>>>> 68bcdf445569ab54c5ffbca292d9a7a9f261c8f3
             @csrf
             @method('PUT')
             <div class="form-group mt-4">
@@ -28,7 +37,18 @@
                     @endforeach
                 </select>
             </div>
+<<<<<<< HEAD
+            <div class="form-group">
+                <label for="image">Image</label>
+                <input type="file" id="image" name="image" class="form-control-file">
+                @if($cours->image)
+                    <img src="{{ asset('storage/' . $cours->image) }}" alt="{{ $cours->title }}" width="100">
+                @endif
+            </div>
+            <button type="submit" class="btn btn-primary">Update</button>
+=======
             <button type="submit" class="btn btn-primary mt-4">Update</button>
+>>>>>>> 68bcdf445569ab54c5ffbca292d9a7a9f261c8f3
         </form>
     </div>
 @endsection

@@ -16,6 +16,25 @@ Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 Route::get('/login', [LoginController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [LoginController::class, 'login']);
 
+<<<<<<< HEAD
+   
+
+// Route::middleware(['auth', 'admin'])->group(function () {
+//     Route::get('/dashboard', function () {
+//         return view('admin.dashboard');
+//     });
+//     Route::resource('professeurs', ProfesseurController::class);
+//     Route::resource('admin', AdminController::class);
+// });
+
+    Route::get('/dashboard', function () {
+        return view('admin.dashboard');
+    });
+    Route::resource('professeurs', ProfesseurController::class);
+    Route::resource('cours', CoursController::class);
+    Route::resource('admin', AdminController::class);
+
+=======
 
 
 Route::middleware(['auth', 'admin'])->group(function () {
@@ -26,3 +45,4 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('groups', GroupController::class);
     Route::resource('etudiants', EtudiantController::class);
 });
+>>>>>>> 68bcdf445569ab54c5ffbca292d9a7a9f261c8f3

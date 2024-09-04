@@ -4,7 +4,7 @@
 <div class="container">
     <h1>Ajouter un cours</h1>
 
-    <form action="{{ route('cours.store') }}" method="POST">
+    <form action="{{ route('cours.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="mb-3">
@@ -25,6 +25,11 @@
                 @endforeach
             </select>
         </div>
+        
+        <div class="form-group">
+                <label for="image">Image</label>
+                <input type="file" id="image" name="image" class="form-control-file">
+            </div>
 
         <button type="submit" class="btn btn-primary">Ajouter</button>
     </form>
