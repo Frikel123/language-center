@@ -7,7 +7,7 @@
         <h2>Edit Cours</h2>
         <a href="{{ route('cours.index') }}" class="btn btn-secondary mb-3">Back to List</a>
         
-        <form action="{{ route('cours.update', $cours) }}" method="POST">
+        <form action="{{ route('cours.update', $cours) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
             <div class="form-group">
@@ -27,6 +27,13 @@
                         </option>
                     @endforeach
                 </select>
+            </div>
+            <div class="form-group">
+                <label for="image">Image</label>
+                <input type="file" id="image" name="image" class="form-control-file">
+                @if($cours->image)
+                    <img src="{{ asset('storage/' . $cours->image) }}" alt="{{ $cours->title }}" width="100">
+                @endif
             </div>
             <button type="submit" class="btn btn-primary">Update</button>
         </form>

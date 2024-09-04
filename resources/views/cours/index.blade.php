@@ -14,6 +14,7 @@
         <thead>
             <tr>
                 <th>ID</th>
+                <th>Image</th>
                 <th>Titre</th>
                 <th>Description</th>
                 <th>Professeur</th>
@@ -24,6 +25,13 @@
             @foreach($cours as $cour)
                 <tr>
                     <td>{{ $cour->id }}</td>
+                    <td>
+                            @if($cour->image)
+                                <img src="{{ asset('storage/' . $cour->image) }}" alt="{{ $cour->title }}" width="50">
+                            @else
+                                <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image" width="50">
+                            @endif
+                        </td>
                     <td>{{ $cour->title }}</td>
                     <td>{{ $cour->description }}</td>
                     <td>{{ $cour->professeur->name }}</td>
