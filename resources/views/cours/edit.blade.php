@@ -9,6 +9,8 @@
         <form action="{{ route('cours.update', $cours) }}" method="POST">
             @csrf
             @method('PUT')
+            <div class="row">
+            <div class="col-md-12 mt-4">
             <div class="form-group mt-4">
                 <label for="title">Title</label>
                 <input type="text" id="title" name="title" class="form-control" value="{{ $cours->title }}" required>
@@ -29,6 +31,10 @@
                 </select>
             </div>
             <button type="submit" class="btn btn-primary mt-4">Update</button>
+            </div>
+</div>
+
+
         </form>
     </div>
 @endsection

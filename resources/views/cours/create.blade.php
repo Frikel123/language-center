@@ -6,7 +6,8 @@
 
     <form action="{{ route('cours.store') }}" method="POST">
         @csrf
-
+        <div class="row">
+            <div class="col-md-12 mt-4">
         <div class="mb-3">
             <label for="title" class="form-label">Titre</label>
             <input type="text" name="title" id="title" class="form-control" required>
@@ -27,6 +28,8 @@
         </div>
 
         <button type="submit" class="btn btn-primary">Ajouter</button>
+        </div>
+</div>
     </form>
 </div>
 @endsection
