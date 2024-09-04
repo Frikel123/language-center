@@ -5,14 +5,16 @@
             <li><a href="#" data-toggle="search" class="nav-link nav-link-lg d-sm-none"><i
                         class="fas fa-search"></i></a></li>
         </ul>
-        <div class="search-element">
-            <input class="form-control" type="search" name="search1" id="search1" onchange="fom1.submit()"
-                placeholder="Search" aria-label="Search" data-width="250">
-            <button class="btn" type="submit"><i class="fas fa-search"></i></button>
-        </div>
+        @if (!Route::is('dashboard'))
+            <div class="search-element">
+                <input class="form-control" type="search" name="search1" id="search1" onchange="fom1.submit()"
+                    placeholder="Search" aria-label="Search" data-width="250">
+                <button class="btn" type="submit"><i class="fas fa-search"></i></button>
+            </div>
+        @endif
     </form>
     <ul class="navbar-nav navbar-right">
-        {{-- @livewire('notification') --}}
+        @livewire('notification')
 
         <li class="dropdown ">
             <a href="/" class="nav-link  nav-link-lg" target="_blank"><i class="fa fa-home"></i></a>
@@ -29,7 +31,8 @@
                     <div class="dropdown-title">
                         Logged in {{ \Carbon\Carbon::parse(Auth::user()->last_login_at)->diffForHumans() }}
                     </div>
-                    <a class="dropdown-item has-icon" href="{{route('admins.edit', Auth::user()->id)}}"><i class="far fa-user"></i> Profile</a>
+                    <a class="dropdown-item has-icon" href="{{ route('admins.edit', Auth::user()->id) }}"><i
+                            class="far fa-user"></i> Profile</a>
                     <a href="features-activities.html" class="dropdown-item has-icon"><i class="fas fa-bolt"></i>
                         Activities</a>
                     <a href="features-settings.html" class="dropdown-item has-icon"><i class="fas fa-cog"></i> Settings</a>

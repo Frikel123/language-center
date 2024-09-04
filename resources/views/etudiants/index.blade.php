@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap">
-            <h2 class="mb-3 mb-md-0 h4">Etudiants</h2>
+        <div class="d-flex justify-content-between align-items-center mb-4">
+                <h2 class="mb-3 mb-md-0 h4">Etudiants</h2>
             <a href="{{ route('etudiants.create') }}" class="btn btn-primary mb-3">Add Etudiant</a>
         </div>
         
@@ -42,7 +42,7 @@
                             <td>{{ $etudiant->groupe->name ?? 'N/A' }}</td>
                             <td class="d-flex justify-content-between align-items-center ">
                                 <a href="{{ route('etudiants.edit', $etudiant) }}" class="btn btn-warning btn-sm">Edit</a>
-                                <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST" style="display:inline; margin-left:5px">
+                                <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST" style="display:inline; margin-left:">
                                     @csrf
                                     @method('DELETE')
                                     <button type="submit" class="btn btn-danger btn-sm">Delete</button>
