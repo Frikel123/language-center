@@ -3,7 +3,8 @@
         <div class="row">
 
             <div class="col-md-6 col-sm-12">
-                <form id="contact-form" role="form" action="" method="post">
+                <form action="{{ route('contact.store') }}" method="POST" id="contact-form" role="form">
+                    @csrf                    
                     <div class="section-title">
                         <h2>Contact us <small>we love conversations. let us talk!</small></h2>
                     </div>
@@ -15,7 +16,7 @@
                         <input type="email" class="form-control" placeholder="Enter email address" name="email"
                             required="">
 
-                        <textarea class="form-control" rows="6" placeholder="Tell us about your message" name="message" required=""></textarea>
+                        <textarea class="form-control" rows="6" placeholder="Tell us about your message" name="messages" required=""></textarea>
                     </div>
 
                     <div class="col-md-4 col-sm-12">

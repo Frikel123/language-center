@@ -9,6 +9,8 @@
         <form action="{{ route('professeurs.update', $professeur) }}" method="POST" enctype="multipart/form-data">
             @csrf
             @method('PUT')
+            <div class="row">
+            <div class="col-md-6 mt-4">
             <div class="form-group">
                 <label for="name">Name</label>
                 <input type="text" id="name" name="name" class="form-control" value="{{ $professeur->name }}"
@@ -37,6 +39,8 @@
                 @endif
             </div>
             <button type="submit" class="btn btn-primary">Update</button>
+            </div>
+</div>
         </form>
     </div>
 @endsection

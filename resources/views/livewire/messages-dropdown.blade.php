@@ -1,7 +1,5 @@
 <div>
     {{-- Close your eyes. Count to one. That is how long forever feels. --}}
-</div>
-<div>
     <li class="dropdown dropdown-list-toggle">
         <a href="#" data-toggle="dropdown" class="nav-link nav-link-lg message-toggle @if($unreadExists) beep @endif">
             <i class="far fa-envelope"></i>
@@ -9,7 +7,7 @@
         <div class="dropdown-menu dropdown-list dropdown-menu-right">
             <div class="dropdown-header">Messages
                 <div class="float-right">
-                    <a   wire:click="markAsReadAll" ref="#" class="remove" style="text-decoration: none; color: inherit; cursor:pointer">
+                    <a wire:click="markAsReadAll" href="#" class="remove" style="text-decoration: none; color: inherit; cursor:pointer">
                         <i class="fa fa-trash-o" aria-hidden="true"></i> make as read
                     </a>
                 </div>
@@ -20,7 +18,7 @@
                         <div class="row align-items-center">
                             <div class="col-1 text-center">
                                 <a wire:click="markAsRead({{ $message->id }})" href="#" class="remove" style="text-decoration: none; color: inherit; cursor:pointer;margin-left:3px">
-                                    <i class="fa-solid fa-trash  " ></i>
+                                    <i class="fa-solid fa-trash"></i>
                                 </a>
                             </div>
                             <div class="col-11">
@@ -34,7 +32,8 @@
                                     <div class="dropdown-item-desc">
                                         <b>{{ $message->name }}</b>
                                         <p>{{ $message->messages }}</p>
-                                        <div class="time">{{ $message->created_at->diffForHumans() }}</div>
+                                        <div class="time">    {{ $message->created_at ? $message->created_at->diffForHumans() : 'No date available' }}
+                                        </div>
                                     </div>
                                 </a>
                             </div>

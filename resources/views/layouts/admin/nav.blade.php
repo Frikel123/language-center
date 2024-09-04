@@ -14,6 +14,7 @@
         @endif
     </form>
     <ul class="navbar-nav navbar-right">
+        @livewire('messages-dropdown')
         @livewire('notification')
 
         <li class="dropdown ">
@@ -45,6 +46,23 @@
                                 Logout</button>
                         </form>
                     </a>
+                </div>
+            </li>
+            <li class="dropdown">
+                <a href="#" data-toggle="dropdown" class="nav-link dropdown-toggle nav-link-lg nav-link-user">
+                    <img alt="image" src="{{ asset('storage/' . auth()->user()->image) }}"
+                        style="height: 30px !important; width: 30px !important;" class="rounded-circle mr-1 img-fluid">
+                    <div class="d-sm-none d-lg-inline-block">Hi, {{ auth()->user()->nom }} {{ auth()->user()->prenom }}
+                    </div>
+                </a>
+                <div class="dropdown-menu dropdown-menu-right">
+                    <div class="dropdown-title">Logged in 5 min ago</div>
+                    <a class="dropdown-item has-icon"><i class="far fa-user"></i> Profile</a>
+                    <a href="features-activities.html" class="dropdown-item has-icon"><i class="fas fa-bolt"></i>
+                        Activities</a>
+                    <a href="features-settings.html" class="dropdown-item has-icon"><i class="fas fa-cog"></i> Settings</a>
+                    <div class="dropdown-divider"></div>
+                    <a class="dropdown-item has-icon text-danger"><i class="fas fa-sign-out-alt"></i> Logout</a>
                 </div>
             </li>
         @endauth

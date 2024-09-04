@@ -2,9 +2,11 @@
 
 namespace App\Http\Controllers;
 
+use App\Mail\SendProfMail;
 use App\Models\Groupe;
 use App\Models\Professeur;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 
 class GroupController extends Controller
 {
@@ -30,19 +32,29 @@ class GroupController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $validatedData = $request->validate([
-            'name' => 'required|string|max:255',
-            'capacite' => 'required|integer|min:1',
-            'date_debut' => 'required|date',
-            'date_fin' => 'required|date',
-            'professeur_id' => 'required|exists:professeurs,id',
-        ]);
+{
+    // Validation des données
+    $validatedData = $request->validate([
+        'name' => 'required|string|max:255',
+        'capacite' => 'required|integer|min:1',
+        'date_debut' => 'required|date',
+        'date_fin' => 'required|date',
+        'professeur_id' => 'required|exists:professeurs,id',
+    ]);
 
-        Groupe::create($validatedData);
+    // Création du groupe
+    $groupe = Groupe::create($validatedData);
 
-        return redirect()->route('groups.index')->with('success', 'Group created successfully.');
+    // Recherche du professeur et envoi de l'email
+    $pro = Professeur::find($request->professeur_id);
+    if ($pro) {
+        Mail::to($pro->email)->send(new SendProfMail($pro,$request->name));
     }
+
+    // Redirection avec un message de succès
+    return redirect()->route('groups.index')->with('success', 'Group created successfully.');
+}
+
 
     /**
      * Display the specified resource.
