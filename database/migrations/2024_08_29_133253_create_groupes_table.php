@@ -17,7 +17,9 @@ return new class extends Migration
             $table->integer('capacite');
             $table->date('date_debut');
             $table->date('date_fin');
-            $table->foreignId('professeur_id')->constrained('professeurs')->onDelete('cascade');            $table->timestamps();
+            $table->foreignId('professeur_id')->constrained('professeurs')->onDelete('cascade');
+            $table->timestamps();
+            $table->index('name');
         });
     }
 

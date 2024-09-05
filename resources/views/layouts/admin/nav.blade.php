@@ -5,7 +5,13 @@
             <li><a href="#" data-toggle="search" class="nav-link nav-link-lg d-sm-none"><i
                         class="fas fa-search"></i></a></li>
         </ul>
-        @if (!Route::is('dashboard') || !Route::is('etudiants.create'))
+        @if (
+            !Route::is('dashboard') &&
+                !Request::is('professeurs/*') &&
+                !Request::is('admins/*') &&
+                !Request::is('cours/*') &&
+                !Request::is('etudiants/*') &&
+                !Request::is('groups/*'))
             <div class="search-element">
                 <input class="form-control" type="search" name="search" id="search1" placeholder="Search"
                     aria-label="Search" data-width="250">

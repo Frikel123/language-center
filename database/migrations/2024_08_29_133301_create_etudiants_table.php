@@ -19,7 +19,9 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->date('date_ins');
             $table->string('tel'); // Changed to string to accommodate various formats
-            $table->foreignId('groupe_id')->constrained('groupes')->onDelete('cascade');            $table->timestamps();
+            $table->foreignId('groupe_id')->constrained('groupes')->onDelete('cascade');
+            $table->timestamps();
+            $table->index('name');
         });
     }
 

@@ -78,113 +78,6 @@
     });
 </script>
 
-{{-- <script>
-    const search_form = document.getElementById("search-form");
-    let initialTbodyContent = ''
-
-    function getCurrentRoute(uri) {
-        return uri.split('/').shift();
-    }
-
-    const tbody = document.getElementById(category + '_tbody');
-
-
-
-    document.addEventListener("DOMContentLoaded", () => {
-        initialTbodyContent = tbody.innerHTML;
-    });
-
-    search_form.addEventListener("submit", async (e) => {
-        e.preventDefault();
-        const search = e.target["search"].value;
-
-        const category = getCurrentRoute("{{ request()->route()->uri }}");
-
-        let isSubmitting = false;
-
-
-        if (search !== '') {
-            try {
-                isSubmitting = true;
-                if (isSubmitting) {
-                    tbody.innerHTML = `<span class="loader"><span class="loader-inner"></span></span>`;
-                }
-
-
-
-
-
-                const response = await fetch('/search', {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                    },
-                    body: JSON.stringify({
-                        category,
-                        search
-                    }):
-                });
-
-                if (response.ok) {
-                    const data = await response.json();
-                    tbody.innerHTML = '';
-
-                    for (let currentRow of data.data) {
-                        let rowHTML = '<tr>';
-
-                        if (category === 'professeurs' && currentRow['image']) {
-                            const imageUrl = `http://localhost:8000/storage/${currentRow['image']}`;
-                            rowHTML +=
-                                `<td><img src="${imageUrl}" class="img-fluid" 
-                                width="50" alt="${currentRow['name']}"></td>`;
-                        }
-
-                        for (let key in currentRow) {
-                            if (['id', 'created_at', 'updated_at', 'professeur_id', 'groupe_id'].includes(
-                                    key)) {
-                                continue;
-                            }
-
-                            if (category === 'groups' && key === 'professeur') {
-                                rowHTML += `<td>${currentRow['professeur'].name}</td>`;
-                            } else if (category === 'etudiants' && key === 'groupe') {
-                                rowHTML += `<td>${currentRow['groupe'].name}</td>`;
-                            } else if (key !== 'image') {
-                                rowHTML += `<td>${currentRow[key]}</td>`;
-                            }
-                        }
-
-                        const editUrl = `/${category}/${currentRow['id']}/edit`;
-                        const deleteUrl = `/${category}/${currentRow['id']}`;
-
-                        rowHTML += `
-                        <td class="d-flex">
-                            <a href="${editUrl}" class="btn btn-warning btn-sm">Edit</a>
-                            <form action="${deleteUrl}" method="POST" onsubmit="return confirm('Are you sure you want to delete this item?');">
-                                <input type="hidden" name="_token" value="{{ csrf_token() }}">
-                                <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
-                            </form>
-                        </td>
-                    `;
-
-                        rowHTML += '</tr>';
-                        tbody.innerHTML += rowHTML;
-                    }
-                } else {
-                    console.error("Error fetching data:", response.statusText);
-                }
-            } catch (error) {
-                console.log(error.message);
-            } finally {
-                isSubmitting = false;
-            }
-        } else {
-            tbody = initialTbodyContent
-        }
-    });
-</script> --}}
 
 
 <script>
@@ -204,7 +97,9 @@
 
     document.addEventListener("DOMContentLoaded", () => {
         const category = getCurrentRoute("{{ request()->route()->uri }}");
+
         const tbody = document.getElementById(category + '_tbody');
+        if (!tbody) return;
         initialTbodyContent = tbody.innerHTML;
 
         const spinner = createSpinner();
@@ -218,7 +113,6 @@
         const category = getCurrentRoute("{{ request()->route()->uri }}");
         const tbody = document.getElementById(category + '_tbody');
         const spinner = tbody.spinner;
-        console.log(spinner)
         let isSubmitting = false;
 
         if (search !== '') {
