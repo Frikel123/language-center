@@ -10,7 +10,7 @@ class EtudiantController extends Controller
 {
     public function index()
     {
-        $etudiants = Etudiant::with('groupe')->paginate(4);
+        $etudiants = Etudiant::with('groupe')->paginate(env('APP_PAGINSTION_NUMBER'));
         return view('etudiants.index', compact('etudiants'));
     }
 
