@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Etudiant;
 use App\Models\Professeur;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -85,5 +86,12 @@ class ProfesseurController extends Controller
         $professeur->delete();
 
         return redirect()->route('professeurs.index')->with('success', 'Professeur deleted successfully.');
+    }
+
+
+    public function listEtudiants($group)
+    {
+        $etudiants = Etudiant::getEtudiantsByAGivenGroup($group);
+        return response()->json($etudiants, 201);
     }
 }

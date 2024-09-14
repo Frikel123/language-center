@@ -80,6 +80,9 @@
 
 
 
+
+
+{{-- script for search functionnality that includes(etudiants, groups, admins, cours, professeurs) --}}
 <script>
     const search_form = document.getElementById("search-form");
     let initialTbodyContent = '';
@@ -207,4 +210,52 @@
             tbody.innerHTML = initialTbodyContent;
         }
     });
+</script>
+
+{{-- script for getting list of etudiants for a given group  --}}
+<script>
+    const getEtudiantsBtns = document.querySelectorAll('#btn-getEtudiants');
+    const etudinatsDiv = document.getElementById('etudinats');
+    getEtudiantsBtns.forEach((getEtudiantsBtn) => {
+        getEtudiantsBtn.addEventListener('click', async function() {
+            const groupId = this.getAttribute('data-groupId');
+            try {
+                etudinatsDiv.innerHTML = ''
+                const response = await fetch(`/professeurs/groups/${groupId}/etudiants`);
+                if (response.ok) {
+                    etudinatsDiv.parentNode.style.display = 'block'
+
+                    const etudiants = await response.json();
+
+                    if (etudiants.length < 1) etudinatsDiv.innerHTML =
+                        '<h1 class="text-center text-info">Aucun Etudiant dans ce groupe</h1>'
+                    else {
+
+                        for (let etudiant of etudiants) {
+                            etudinatsDiv.innerHTML += `
+                            <div class="d-flex align-items-center justify-content-between">
+                                <h3>${etudiant.name}</h3>
+                        <a href="/etudiants/${etudiant.id}/edit" class="btn btn-sm btn-info">Details</a>
+                        </div>
+                        `
+                        }
+
+                        const exportPdfBtn = document.createElement('button');
+                        exportPdfBtn.innerText = 'Export as PDF'
+                        exportPdfBtn.className = 'btn btn-info mt-4'
+
+                        exportPdfBtn.onclick = function() {
+                            window.location.href =
+                                `/professeurs/groups/${groupId}/etudiants/pdf`
+                        }
+
+                        etudinatsDiv.appendChild(exportPdfBtn)
+                    }
+
+                }
+            } catch (e) {
+                console.log('Error while getting list of etudiants | ' + e)
+            }
+        })
+    })
 </script>

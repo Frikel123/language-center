@@ -32,17 +32,23 @@
                                 <tr>
                                     <td>
                                         @if ($professeur->image)
-                                            <img src="{{ asset('storage/' . $professeur->image) }}" alt="{{ $professeur->name }}" class="img-fluid rounded-circle" width="50" height="50">
+                                            <img src="{{ asset('storage/' . $professeur->image) }}"
+                                                alt="{{ $professeur->name }}" class="img-fluid rounded-circle"
+                                                width="50" height="50">
                                         @else
-                                            <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image" class="img-fluid rounded-circle" width="50" height="50">
+                                            <img src="{{ asset('storage/images/default-image.jpg') }}" alt="Default Image"
+                                                class="img-fluid rounded-circle" width="50" height="50">
                                         @endif
                                     </td>
                                     <td>{{ $professeur->name }}</td>
                                     <td>{{ $professeur->cin }}</td>
                                     <td>{{ $professeur->tel }}</td>
                                     <td>{{ $professeur->email }}</td>
-                                    <td class="d-flex">
-                                        <a href="{{ route('professeurs.edit', $professeur) }}" class="btn btn-warning btn-sm ">Edit</a>
+                                    <td class="d-flex align-items-center">
+                                        <a href="{{ route('professeurs.show', $professeur->id) }}"
+                                            class="btn btn-info btn-sm d-block mr-2">More...</a>
+                                        <a href="{{ route('professeurs.edit', $professeur) }}"
+                                            class="btn btn-warning btn-sm d-block mr-2">Edit</a>
                                         <form action="{{ route('professeurs.destroy', $professeur) }}" method="POST">
                                             @csrf
                                             @method('DELETE')

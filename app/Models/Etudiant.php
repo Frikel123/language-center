@@ -25,4 +25,10 @@ class Etudiant extends Model
     {
         return $this->belongsTo(Groupe::class);
     }
+
+
+    public static function getEtudiantsByAGivenGroup($groupId)
+    {
+        return Etudiant::where('groupe_id', $groupId)->get();
+    }
 }

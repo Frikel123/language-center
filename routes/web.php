@@ -9,6 +9,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\EtudiantController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\PDFController;
 use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\SearchController;
 
@@ -21,6 +22,9 @@ Route::post('/login', [LoginController::class, 'login']);
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
     Route::resource('professeurs', ProfesseurController::class);
+    Route::get('/professeurs/groups/{group}/etudiants', [ProfesseurController::class, 'listEtudiants']);
+    Route::get('/professeurs/groups/{group}/etudiants/pdf', [PDFController::class, 'generateEtudiantsPDF']);
+
     Route::resource('admins', AdminController::class);
     Route::resource('cours', CoursController::class);
     Route::resource('groups', GroupController::class);
