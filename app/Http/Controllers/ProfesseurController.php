@@ -2,9 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendEtudiantMail;
+use App\Mail\EtudiantMail;
 use App\Models\Etudiant;
 use App\Models\Professeur;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 
 class ProfesseurController extends Controller
@@ -93,5 +96,31 @@ class ProfesseurController extends Controller
     {
         $etudiants = Etudiant::getEtudiantsByAGivenGroup($group);
         return response()->json($etudiants, 201);
+    }
+
+
+    public function sendMailToEtudiants(Request $request)
+    {
+        $validatedData = $request->validate([
+            'subject' => 'required|string',
+            'message' => 'required|string',
+            'groupId' => 'required'
+        ]);
+
+
+        $etudiants = Etudiant::getEtudiantsByAGivenGroup($validatedData['groupId']);
+        if (count($etudiants) <= 0) {
+            return response()->json([
+                "message" => "there is no etudiants on this group",
+            ], 404);
+        }
+
+        foreach ($etudiants as $etudiant) {
+            SendEtudiantMail::dispatch($validatedData['subject'], $validatedData['message'], $etudiant->email, $etudiant->name);
+        }
+
+        return response()->json([
+            'message' => "emails are being sent",
+        ], 201);
     }
 }

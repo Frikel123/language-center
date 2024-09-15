@@ -30,6 +30,10 @@
 <script src="{{ asset('assets/js/custom.js') }}"></script>
 
 
+
+<script src="https://cdn.jsdelivr.net/npm/@popperjs/core@2.11.6/dist/umd/popper.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+
 <!-- other script -->
 <script>
     function confirmation(ev, id) {
@@ -221,8 +225,10 @@
             const groupId = this.getAttribute('data-groupId');
             try {
                 etudinatsDiv.innerHTML = ''
+                this.setAttribute('disabled', true)
                 const response = await fetch(`/professeurs/groups/${groupId}/etudiants`);
                 if (response.ok) {
+                    this.removeAttribute('disabled')
                     etudinatsDiv.parentNode.style.display = 'block'
 
                     const etudiants = await response.json();
@@ -234,22 +240,38 @@
                         for (let etudiant of etudiants) {
                             etudinatsDiv.innerHTML += `
                             <div class="d-flex align-items-center justify-content-between">
-                                <h3>${etudiant.name}</h3>
-                        <a href="/etudiants/${etudiant.id}/edit" class="btn btn-sm btn-info">Details</a>
-                        </div>
+                                <h4>${etudiant.name}</h4>
+                                <a href="/etudiants/${etudiant.id}/edit" class="btn btn-sm btn-info">Details</a>
+                            </div>
+                            <hr>
                         `
                         }
 
+                        //export pdf button
                         const exportPdfBtn = document.createElement('button');
                         exportPdfBtn.innerText = 'Export as PDF'
                         exportPdfBtn.className = 'btn btn-info mt-4'
-
                         exportPdfBtn.onclick = function() {
                             window.location.href =
                                 `/professeurs/groups/${groupId}/etudiants/pdf`
                         }
 
+                        //send mail button
+                        const sendMailBtn = document.createElement('button');
+                        sendMailBtn.className = 'btn btn-success mt-4 ml-2';
+                        sendMailBtn.innerText = 'Send Mail to this group of students'
+                        sendMailBtn.setAttribute('data-bs-toggle', 'modal');
+                        sendMailBtn.setAttribute('data-bs-target', '#sendMailModal');
+                        sendMailBtn.onclick = function() {
+                            const sendMailForm = document.getElementById('sendMailForm');
+                            sendMailForm.setAttribute('data-groupId', groupId)
+                        }
+
+
+
+                        //appends
                         etudinatsDiv.appendChild(exportPdfBtn)
+                        etudinatsDiv.appendChild(sendMailBtn)
                     }
 
                 }
@@ -257,5 +279,63 @@
                 console.log('Error while getting list of etudiants | ' + e)
             }
         })
+    })
+</script>
+
+
+{{-- script for prof can send email to multiple etudiants on specific group --}}
+
+<script>
+    const sendMailForm = document.getElementById('sendMailForm');
+    sendMailForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const groupId = this.getAttribute('data-groupId')
+        const subject = document.getElementById("emailSubject").value;
+        const message = document.getElementById('emailMessage').value
+        const responseMessageElement = document.getElementById('responseMessage');
+
+        try {
+            this.querySelector("button[type='submit']").setAttribute('disabled', true)
+            const response = await fetch('/professeurs/groups/etudiants/mail', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                },
+                body: JSON.stringify({
+                    subject,
+                    message,
+                    groupId
+                })
+            })
+
+            if (response.ok) {
+                this.querySelector("button[type='submit']").removeAttribute('disabled')
+                const modalElement = document.getElementById('sendMailModal');
+                const {
+                    message
+                } = await response.json();
+
+                responseMessageElement.textContent = message || 'An unexpected error occurred.';
+
+                setTimeout(() => {
+                    modalElement.classList.remove('show');
+                    modalElement.style.display = 'none';
+                    document.body.classList.remove('modal-open');
+                    document.querySelector('.modal-backdrop').remove();
+                }, 2000)
+
+                document.body.style.overflow = 'auto';
+
+                window.scrollTo(0, 0);
+
+            }
+
+
+        } catch (e) {
+            console.log("Error : " + e)
+            responseMessageElement.textContent = 'An error occurred while sending the email.';
+        }
+
     })
 </script>

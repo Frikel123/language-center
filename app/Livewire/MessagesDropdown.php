@@ -6,7 +6,7 @@ use App\Models\Message;
 use Livewire\Component;
 
 class MessagesDropdown extends Component
-{ 
+{
 
     public $messages;
     public $unreadExists;
@@ -23,25 +23,22 @@ class MessagesDropdown extends Component
         if ($message) {
             $message->read_at = now();
             $message->save();
-            $this->mount(); // Re-fetch messages
+            $this->mount();
         }
     }
     public function markAsReadAll()
-{
-    // Récupérer tous les messages non lus
-    $unreadMessages = Message::whereNull('read_at')->get();
+    {
+        $unreadMessages = Message::whereNull('read_at')->get();
 
-    // Parcourir chaque message non lu et mettre à jour le champ read_at
-    foreach ($unreadMessages as $message) {
-        $message->read_at = now();
-        $message->save();
+        foreach ($unreadMessages as $message) {
+            $message->read_at = now();
+            $message->save();
+        }
+
+        $this->mount();
     }
-
-    // Re-fetch messages
-    $this->mount();}
     public function render()
     {
         return view('livewire.messages-dropdown');
     }
 }
-

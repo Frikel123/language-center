@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -13,6 +14,7 @@
             margin: 0;
             padding: 0;
         }
+
         .container {
             max-width: 600px;
             margin: 20px auto;
@@ -21,12 +23,15 @@
             border-radius: 8px;
             box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
         }
+
         h1 {
             color: #007bff;
         }
+
         p {
             margin-bottom: 10px;
         }
+
         .footer {
             margin-top: 20px;
             font-size: 12px;
@@ -34,15 +39,17 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
-        <img src="{{asset('images/logo.png')}}" alt="" width="40px"/>
-        <p>Bonjour Monsieur {{$pro->name}}</p>
-        <p>vous avez affecter le goupe .{{$name}}</p>
-        
+        <img src="{{ asset('images/logo.png') }}" alt="" width="40px" />
+        <p>Bonjour Monsieur {{ $pro->name }}</p>
+        <p>vous avez affecter le goupe .{{ $name }}</p>
+
     </div>
     <div class="footer">
         <p>Ceci est un email automatique, merci de ne pas répondre.</p>
     </div>
 </body>
+
 </html>

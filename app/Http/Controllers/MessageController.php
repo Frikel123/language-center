@@ -7,12 +7,12 @@ use Illuminate\Http\Request;
 
 class MessageController extends Controller
 {
-      public function index()
+    public function index()
     {
 
         $table = 'dachboard';
         $messages = Message::all();
-        return view('messages.index',compact('table','messages'));
+        return view('messages.index', compact('table', 'messages'));
     }
 
     /**
@@ -33,26 +33,26 @@ class MessageController extends Controller
 
     /**
      * Store a newly created resource in storage.
-  */
-        public function store(Request $request)
-        {
-            // Validate form data
-            $request->validate([
-                'name' => 'required',
-                'email' => 'required|email',
-                'messages' => 'required',
-            ]);
+     */
+    public function store(Request $request)
+    {
+        // Validate form data
+        $request->validate([
+            'name' => 'required',
+            'email' => 'required|email',
+            'messages' => 'required',
+        ]);
 
-            // Create message
-            Message::create([
-                'name' => $request->name,
-                'email' => $request->email,
-                'message' => $request->messages,
-            ]);
-            // Mail::to($messages->email)->send(new userMail($messages)); // Pass $users instead of $user
+        // Create message
+        Message::create([
+            'name' => $request->name,
+            'email' => $request->email,
+            'message' => $request->messages,
+        ]);
+        // Mail::to($messages->email)->send(new userMail($messages)); // Pass $users instead of $user
 
-            return redirect()->back()->with('success', 'Message sent successfully!');
-        }
+        return redirect()->back()->with('success', 'Message sent successfully!');
+    }
 
 
     /**
@@ -63,9 +63,9 @@ class MessageController extends Controller
         $table = 'dachboard';
         $message = Message::findOrFail($id);
 
-            $message->read_at = now();
-            $message->save();
-        return view('messages.show',compact('message','table'));
+        $message->read_at = now();
+        $message->save();
+        return view('messages.show', compact('message', 'table'));
     }
 
     /**
@@ -91,6 +91,6 @@ class MessageController extends Controller
     {
         $message = Message::findOrFail($id);
         $message->delete();
-        return redirect()->back()->with('success','Message removed successfully');
+        return redirect()->back()->with('success', 'Message removed successfully');
     }
 }

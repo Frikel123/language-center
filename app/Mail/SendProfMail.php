@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Models\Professeur;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
@@ -16,9 +17,9 @@ class SendProfMail extends Mailable
     /**
      * Create a new message instance.
      */
-    public $pro ;
+    public $pro;
     public $name;
-    public function __construct($pro, $name)
+    public function __construct(Professeur $pro, String $name)
     {
         $this->pro = $pro;
         $this->name = $name;
@@ -41,10 +42,11 @@ class SendProfMail extends Mailable
     {
         return new Content(
             view: 'Mails.prof',
-            with: ['pro' => $this->pro,
-        'name' => $this->name,
-        'img' =>  public_path('images/logo.png'),
-        ],
+            with: [
+                'pro' => $this->pro,
+                'name' => $this->name,
+                'img' =>  public_path('images/logo.png'),
+            ],
         );
     }
 

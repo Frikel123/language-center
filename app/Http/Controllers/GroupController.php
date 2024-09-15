@@ -15,7 +15,7 @@ class GroupController extends Controller
      */
     public function index()
     {
-        $groupes = Groupe::with('professeur')->paginate(env('APP_PAGINSTION_NUMBER'));
+        $groupes = Groupe::with('professeur')->orderBy('created_at', 'desc')->paginate(env('APP_PAGINSTION_NUMBER'));
         return view('groupes.index', compact('groupes'));
     }
 
@@ -32,28 +32,28 @@ class GroupController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-{
-    // Validation des données
-    $validatedData = $request->validate([
-        'name' => 'required|string|max:255',
-        'capacite' => 'required|integer|min:1',
-        'date_debut' => 'required|date',
-        'date_fin' => 'required|date',
-        'professeur_id' => 'required|exists:professeurs,id',
-    ]);
+    {
+        // Validation des données
+        $validatedData = $request->validate([
+            'name' => 'required|string|max:255',
+            'capacite' => 'required|integer|min:1',
+            'date_debut' => 'required|date',
+            'date_fin' => 'required|date|after:date_debut',
+            'professeur_id' => 'required|exists:professeurs,id',
+        ]);
 
-    // Création du groupe
-    $groupe = Groupe::create($validatedData);
+        // Création du groupe
+        $groupe = Groupe::create($validatedData);
 
-    // Recherche du professeur et envoi de l'email
-    $pro = Professeur::find($request->professeur_id);
-    if ($pro) {
-        Mail::to($pro->email)->send(new SendProfMail($pro,$request->name));
+        // Recherche du professeur et envoi de l'email
+        $pro = Professeur::find($request->professeur_id);
+        if ($pro) {
+            Mail::to($pro->email)->send(new SendProfMail($pro, $request->name));
+        }
+
+        // Redirection avec un message de succès
+        return redirect()->route('groups.index')->with('success', 'Group created successfully.');
     }
-
-    // Redirection avec un message de succès
-    return redirect()->route('groups.index')->with('success', 'Group created successfully.');
-}
 
 
     /**

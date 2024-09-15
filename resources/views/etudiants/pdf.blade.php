@@ -7,6 +7,8 @@
     <style>
         table {
             border-collapse: collapse;
+            width: 100%;
+            text-align: center;
         }
 
         table td,
@@ -19,10 +21,6 @@
             align-items: center;
             justify-content: space-between
         }
-
-        /* h1 {
-            text-align: center
-        } */
     </style>
 </head>
 

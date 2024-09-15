@@ -13,7 +13,6 @@ class PDFController extends Controller
         $etudiants = Etudiant::getEtudiantsByAGivenGroup($groupId);
 
         $data = [
-            'title' => '',
             'date' => date('m/d/Y'),
             'etudiants' => $etudiants,
             'groupId' => $groupId

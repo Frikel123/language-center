@@ -24,6 +24,7 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('professeurs', ProfesseurController::class);
     Route::get('/professeurs/groups/{group}/etudiants', [ProfesseurController::class, 'listEtudiants']);
     Route::get('/professeurs/groups/{group}/etudiants/pdf', [PDFController::class, 'generateEtudiantsPDF']);
+    Route::post('/professeurs/groups/etudiants/mail', [ProfesseurController::class, 'sendMailToEtudiants']);
 
     Route::resource('admins', AdminController::class);
     Route::resource('cours', CoursController::class);
