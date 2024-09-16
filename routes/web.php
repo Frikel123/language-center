@@ -35,4 +35,6 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
 Route::post('/contact', [MessageController::class, 'store'])->name('contact.store');
 Route::resource('/admin/Messages', MessageController::class);
+Route::post('/admin/messages/replay', [MessageController::class, 'sendReplay']);
+Route::post('/admin/messages/message/replay', [MessageController::class, 'sendReplayToSpecificContact']);
 Route::get('/messages/markAsRead/{id}', [MessageController::class, 'markAsRead'])->name('messages.markAsRead');

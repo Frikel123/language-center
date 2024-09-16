@@ -36,8 +36,9 @@
                             <td>{{ $cour->title }}</td>
                             <td>{{ $cour->description }}</td>
                             <td>{{ $cour->professeur->name }}</td>
-                            <td class="d-flex">
-                                <a class="btn btn-warning btn-sm mr-2" href="{{ route('cours.edit', $cour->id) }}">
+                            <td class="d-flex align-items-center">
+                                <a class="btn btn-warning btn-sm mr-2" href="{{ route('cours.edit', $cour->id) }}"
+                                    style="height: fit-content;">
                                     Modifier
                                 </a>
                                 <form action="{{ route('cours.destroy', $cour->id) }}" method="POST"
@@ -54,6 +55,9 @@
                     @endforeach
                 </tbody>
             </table>
+        </div>
+        <div class="mt-4">
+            {{ $cours->links() }}
         </div>
     </div>
 @endsection

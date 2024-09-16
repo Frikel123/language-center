@@ -2,9 +2,9 @@
 
 namespace App\Console\Commands;
 
+use App\Models\Admin;
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Hash;
-use App\Models\User;
 
 class RehashPasswords extends Command
 {
@@ -13,7 +13,7 @@ class RehashPasswords extends Command
 
     public function handle()
     {
-        $users = User::all();
+        $users = Admin::all();
 
         foreach ($users as $user) {
             if (Hash::needsRehash($user->password)) {

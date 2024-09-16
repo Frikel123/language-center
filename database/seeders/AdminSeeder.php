@@ -14,26 +14,31 @@ class AdminSeeder extends Seeder
      */
     public function run(): void
     {
-        $adminLists = [
-            [
-                "name" => "Ayoub Mouhssine",
-                "email" => "ayoub.mouhssine00@gmail.com",
-                "password" => Hash::make("12345678")
-            ],
-            [
-                "name" => "Mohammed Razzoug",
-                "email" => "mohammed@gmail.com",
-                "password" => Hash::make("12345678")
-            ],
-            [
-                "name" => "Light academy",
-                "email" => env('APP_MAIL'),
-                "password" => Hash::make('12345678')
-            ]
-        ];
+        Admin::create([
+            'name' => 'test',
+            'email' => 'test@gmail.com',
+            'password' => '12345678'
+        ]);
+        // $adminLists = [
+        //     [
+        //         "name" => "Ayoub Mouhssine",
+        //         "email" => "ayoub.mouhssine00@gmail.com",
+        //         "password" => Hash::make("12345678")
+        //     ],
+        //     [
+        //         "name" => "Mohammed Razzoug",
+        //         "email" => "mohammed@gmail.com",
+        //         "password" => Hash::make("12345678")
+        //     ],
+        //     [
+        //         "name" => "Light academy",
+        //         "email" => env('APP_MAIL'),
+        //         "password" => Hash::make('12345678')
+        //     ]
+        // ];
 
-        foreach ($adminLists as $admin) {
-            Admin::create($admin);
-        }
+        // foreach ($adminLists as $admin) {
+        //     Admin::create($admin);
+        // }
     }
 }

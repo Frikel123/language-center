@@ -126,4 +126,6 @@ return [
 
     'super_admin_email' => env('APP_MAIL', 'Lightacademy19@gmail.com'),
 
+    'max_number_of_pagination' => env('APP_PAGINSTION_NUMBER', 4),
+
 ];

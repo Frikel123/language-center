@@ -11,7 +11,7 @@ class CoursController extends Controller
 {
     public function index()
     {
-        $cours = Cours::paginate(env('APP_PAGINSTION_NUMBER'));
+        $cours = Cours::paginate(config('app.max_number_of_pagination'));
         return view('cours.index', compact('cours'));
     }
 

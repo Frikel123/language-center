@@ -14,7 +14,7 @@ class ProfesseurController extends Controller
 {
     public function index()
     {
-        $professeurs = Professeur::paginate(env('APP_PAGINSTION_NUMBER'));
+        $professeurs = Professeur::paginate(config('app.max_number_of_pagination'));
         return view('professeurs.index', compact('professeurs'));
     }
 

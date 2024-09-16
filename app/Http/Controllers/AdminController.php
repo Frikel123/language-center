@@ -12,7 +12,7 @@ class AdminController extends Controller
 {
     public function index()
     {
-        $admins = Admin::paginate(env('APP_PAGINSTION_NUMBER'));
+        $admins = Admin::paginate(config('app.max_number_of_pagination'));
         return view('admin.index', compact('admins'));
     }
 

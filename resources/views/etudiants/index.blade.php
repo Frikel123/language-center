@@ -42,7 +42,7 @@
                                 <td>{{ $etudiant->groupe->name ?? 'N/A' }}</td>
                                 <td class="d-flex justify-content-between align-items-center ">
                                     <a href="{{ route('etudiants.edit', $etudiant) }}"
-                                        class="btn btn-warning btn-sm">Edit</a>
+                                        class="btn btn-warning btn-sm mr-2">Edit</a>
                                     <form action="{{ route('etudiants.destroy', $etudiant) }}" method="POST"
                                         style="display:inline; margin-left:">
                                         @csrf
@@ -56,7 +56,7 @@
                 </table>
             </div>
 
-            <div class="mt-4 d-flex justify-content-center">
+            <div class="mt-4">
                 {{ $etudiants->links() }}
             </div>
         @endif

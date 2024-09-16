@@ -283,8 +283,28 @@
 </script>
 
 
-{{-- script for prof can send email to multiple etudiants on specific group --}}
 
+
+{{-- script for closing modal --}}
+<script>
+    function closeModal(responseMessageElement, message, modalId) {
+        responseMessageElement.textContent = message || 'An unexpected error occurred.';
+
+        const modal = document.getElementById(modalId);
+        setTimeout(() => {
+            modal.classList.remove('show');
+            modal.style.display = 'none';
+            document.body.classList.remove('modal-open');
+            document.querySelector('.modal-backdrop').remove();
+        }, 2000)
+
+        document.body.style.overflow = 'auto';
+
+        window.scrollTo(0, 0);
+    }
+</script>
+
+{{-- script for prof can send email to multiple etudiants on specific group --}}
 <script>
     const sendMailForm = document.getElementById('sendMailForm');
     sendMailForm.addEventListener('submit', async function(e) {
@@ -311,29 +331,99 @@
 
             if (response.ok) {
                 this.querySelector("button[type='submit']").removeAttribute('disabled')
-                const modalElement = document.getElementById('sendMailModal');
                 const {
                     message
                 } = await response.json();
 
-                responseMessageElement.textContent = message || 'An unexpected error occurred.';
-
-                setTimeout(() => {
-                    modalElement.classList.remove('show');
-                    modalElement.style.display = 'none';
-                    document.body.classList.remove('modal-open');
-                    document.querySelector('.modal-backdrop').remove();
-                }, 2000)
-
-                document.body.style.overflow = 'auto';
-
-                window.scrollTo(0, 0);
+                closeModal(responseMessageElement, message, 'sendMailModal')
 
             }
 
 
         } catch (e) {
             console.log("Error : " + e)
+            responseMessageElement.textContent = 'An error occurred while sending the email.';
+        }
+
+    })
+</script>
+
+
+{{-- script for send replay to all new users that cames from contact section in landing page --}}
+<script>
+    const sendReplayMailForm = document.getElementById('sendReplayMailForm');
+    sendReplayMailForm.addEventListener('submit', async function(e) {
+        e.preventDefault()
+        const responseMessageElement = document.getElementById('responseMessage');
+        const replaySubject = document.getElementById('emailSubject').value;
+        const replayMessage = document.getElementById('emailMessage').value;
+        try {
+            this.querySelector("button[type='submit']").setAttribute('disabled', true)
+            const response = await fetch('/admin/messages/replay', {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                },
+                body: JSON.stringify({
+                    replaySubject,
+                    replayMessage
+                })
+            });
+
+            if (response.ok) {
+                this.querySelector("button[type='submit']").removeAttribute('disabled')
+                const {
+                    message
+                } = await response.json();
+
+                closeModal(responseMessageElement, message, 'sendSingleReplayMailModal')
+            }
+        } catch (error) {
+            console.log("Error: " + error)
+            responseMessageElement.textContent = 'An error occurred while sending the email.';
+        }
+
+    })
+</script>
+
+{{-- script for send replay to a specific message --}}
+
+<script>
+    const sendSingleReplayMailForm = document.getElementById('sendSingleReplayMailForm');
+    sendSingleReplayMailForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const responseMessageElement = document.getElementById('responseMessage');
+        const messageId = this.getAttribute('data-messageId');
+        const replaySubject = document.getElementById('emailSubject').value;
+        const replayMessage = document.getElementById('emailMessage').value;
+
+        try {
+            this.querySelector('button[type="submit"]').setAttribute('disabled', true)
+            const response = await fetch('/admin/messages/message/replay', {
+                method: "POST",
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                },
+                body: JSON.stringify({
+                    replaySubject,
+                    replayMessage,
+                    messageId
+                })
+            })
+
+
+            if (response.ok) {
+                this.querySelector('button[type="submit"]').removeAttribute('disabled')
+                const {
+                    message
+                } = await response.json()
+                closeModal(responseMessageElement, message, 'sendSingleReplayMailModal')
+            }
+
+        } catch (error) {
+            console.log("Error : " + error)
             responseMessageElement.textContent = 'An error occurred while sending the email.';
         }
 

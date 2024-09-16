@@ -15,7 +15,7 @@ class GroupController extends Controller
      */
     public function index()
     {
-        $groupes = Groupe::with('professeur')->orderBy('created_at', 'desc')->paginate(env('APP_PAGINSTION_NUMBER'));
+        $groupes = Groupe::with('professeur')->orderBy('created_at', 'desc')->paginate(config('app.max_number_of_pagination'));
         return view('groupes.index', compact('groupes'));
     }
 

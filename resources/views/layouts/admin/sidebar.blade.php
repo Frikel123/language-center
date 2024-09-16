@@ -71,9 +71,14 @@
             </li>
         </ul><br>
         <div class="mb-4 p-3 hide-sidebar-mini">
-            <a class="btn btn-primary btn-lg btn-block btn-icon-split"
-                style="background-color: white; border-color: #fff; color: #ff2727;"><i class="fas fa-power-off"></i>
-                Logout</a>
+            <form action="{{ route('admins.destroy', Auth::user()) }}" method="post">
+                @csrf
+                @method('delete')
+                <button class="btn btn-primary btn-lg btn-block btn-icon-split"
+                    style="background-color: white; border-color: #fff; color: #ff2727;"><i
+                        class="fas fa-power-off"></i>
+                    Logout</button>
+            </form>
         </div>
     </aside>
 </div>
