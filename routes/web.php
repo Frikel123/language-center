@@ -9,6 +9,7 @@ use App\Http\Controllers\MessageController;
 use App\Http\Controllers\EtudiantController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\NewsLetterController;
 use App\Http\Controllers\PDFController;
 use App\Http\Controllers\ProfesseurController;
 use App\Http\Controllers\SearchController;
@@ -38,3 +39,10 @@ Route::resource('/admin/Messages', MessageController::class);
 Route::post('/admin/messages/replay', [MessageController::class, 'sendReplay']);
 Route::post('/admin/messages/message/replay', [MessageController::class, 'sendReplayToSpecificContact']);
 Route::get('/messages/markAsRead/{id}', [MessageController::class, 'markAsRead'])->name('messages.markAsRead');
+
+
+
+// newsLetter
+Route::get('/newsLetters', [NewsLetterController::class, 'index'])->name('newsLetter.index');
+Route::post('/newsLetters', [NewsLetterController::class, 'sendEmailsToNewsLetter']);
+Route::delete('/newsLetters', [NewsLetterController::class, 'destroy'])->name('newsLetter.destroy');

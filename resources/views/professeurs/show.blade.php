@@ -105,3 +105,50 @@
 
 
 @endsection
+
+
+@section('scripts')
+    {{-- script for prof can send email to multiple etudiants on specific group --}}
+    <script>
+        const sendMailForm = document.getElementById('sendMailForm');
+        sendMailForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const groupId = this.getAttribute('data-groupId')
+            const subject = document.getElementById("emailSubject").value;
+            const message = document.getElementById('emailMessage').value
+            const responseMessageElement = document.getElementById('responseMessage');
+
+            try {
+                this.querySelector("button[type='submit']").setAttribute('disabled', true)
+                const response = await fetch('/professeurs/groups/etudiants/mail', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                    },
+                    body: JSON.stringify({
+                        subject,
+                        message,
+                        groupId
+                    })
+                })
+
+                if (response.ok) {
+                    this.querySelector("button[type='submit']").removeAttribute('disabled')
+                    const {
+                        message
+                    } = await response.json();
+
+                    closeModal(responseMessageElement, message, 'sendMailModal')
+
+                }
+
+
+            } catch (e) {
+                console.log("Error : " + e)
+                responseMessageElement.textContent = 'An error occurred while sending the email.';
+            }
+
+        })
+    </script>
+@endsection

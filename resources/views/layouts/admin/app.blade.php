@@ -50,6 +50,7 @@
     </div>
 
     @include('layouts.admin.js')
-
+    @yield('scripts')
 </body>
+
 </html>

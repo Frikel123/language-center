@@ -74,3 +74,47 @@
 
     </section>
 @endsection
+
+@section('scripts')
+    {{-- script for send replay to a specific message --}}
+    <script>
+        const sendSingleReplayMailForm = document.getElementById('sendSingleReplayMailForm');
+        sendSingleReplayMailForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const responseMessageElement = document.getElementById('responseMessage');
+            const messageId = this.getAttribute('data-messageId');
+            const replaySubject = document.getElementById('emailSubject').value;
+            const replayMessage = document.getElementById('emailMessage').value;
+
+            try {
+                this.querySelector('button[type="submit"]').setAttribute('disabled', true)
+                const response = await fetch('/admin/messages/message/replay', {
+                    method: "POST",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('input[name="_token"]').value
+                    },
+                    body: JSON.stringify({
+                        replaySubject,
+                        replayMessage,
+                        messageId
+                    })
+                })
+
+
+                if (response.ok) {
+                    this.querySelector('button[type="submit"]').removeAttribute('disabled')
+                    const {
+                        message
+                    } = await response.json()
+                    closeModal(responseMessageElement, message, 'sendSingleReplayMailModal')
+                }
+
+            } catch (error) {
+                console.log("Error : " + error)
+                responseMessageElement.textContent = 'An error occurred while sending the email.';
+            }
+
+        })
+    </script>
+@endsection
