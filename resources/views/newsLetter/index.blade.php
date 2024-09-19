@@ -93,39 +93,71 @@
 @section('scripts')
     <script>
         const selectAllCheckbox = document.getElementById('selectAllCheckbox');
-        const singleCheckboxes = document.querySelectorAll('.singleCheckbox')
+        const singleCheckboxes = document.querySelectorAll('.singleCheckbox');
 
+        function createButton(id, text, className, attributes = {}, onClick) {
+            const button = document.createElement('button');
+            button.id = id;
+            button.textContent = text;
+            button.className = className;
 
-        function createDeleteBtn(value = 'Delete All') {
-            const deleteBtn = document.createElement('button');
-            deleteBtn.textContent = value;
-            deleteBtn.className = 'btn btn-danger';
-            deleteBtn.id = 'deleteBtn'
-            deleteBtn.onclick = handleDelete;
-            document.getElementById('btns').appendChild(deleteBtn)
-        }
+            Object.keys(attributes).forEach(attr => button.setAttribute(attr, attributes[attr]));
 
-        function createSendEmailBtn(value = "Send Emails") {
-            const sendEmailBtn = document.createElement('button');
-            sendEmailBtn.textContent = value;
-            sendEmailBtn.className = 'btn btn-info ml-2';
-            sendEmailBtn.id = 'sendEmail'
-            sendEmailBtn.setAttribute('data-bs-toggle', 'modal');
-            sendEmailBtn.setAttribute('data-bs-target', '#sendMailModal');
-            document.getElementById('btns').appendChild(sendEmailBtn)
+            button.onclick = onClick;
+
+            document.getElementById('btns').appendChild(button);
         }
 
         function getIds(checkedOnes) {
             const ids = [];
-            for (let i = 0; i < checkedOnes.length; i++) {
-                ids.push(checkedOnes[i].getAttribute('data-newsLetterId'))
+            checkedOnes.forEach(checkbox => ids.push(checkbox.getAttribute('data-newsLetterId')));
+            return ids;
+        }
+
+        async function handleDelete() {
+            if (!confirm('Voulez-vous vraiment supprimez ces emails')) {
+                return;
             }
-            return ids
+            const checkedOnes = document.querySelectorAll('.singleCheckbox:checked');
+            if (checkedOnes.length === 0) {
+                alert("Select which news letter email to delete");
+                return;
+            }
+
+            try {
+                this.disabled = true;
+                const response = await fetch('/newsLetters', {
+                    method: "DELETE",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
+                    },
+                    body: JSON.stringify({
+                        ids: getIds(checkedOnes)
+                    })
+                });
+                if (response.ok) {
+                    this.disabled = false;
+                    const {
+                        message
+                    } = await response.json();
+                    const alertDiv = document.createElement('div');
+                    alertDiv.className = 'alert alert-success';
+                    alertDiv.textContent = message;
+                    document.querySelector('.container').insertAdjacentElement('afterbegin', alertDiv);
+                    setTimeout(() => {
+                        location.reload();
+                        alertDiv.remove();
+                    }, 3000);
+                }
+            } catch (e) {
+                console.log("Error : " + e);
+            }
         }
 
         const sendMailForm = document.getElementById('sendMailForm');
         sendMailForm.addEventListener('submit', async function(e) {
-            e.preventDefault()
+            e.preventDefault();
             const responseMessageElement = document.getElementById('responseMessage');
             const checkedOnes = document.querySelectorAll('.singleCheckbox:checked');
             try {
@@ -141,75 +173,20 @@
                         message: document.getElementById('message').value,
                         subject: document.getElementById('subject').value
                     })
-                })
+                });
 
                 if (response.ok) {
                     document.getElementById('modalsendMailBtn').setAttribute('disabled', false);
                     const {
                         message
-                    } = await response.json()
-
-                    closeModal(responseMessageElement, message, 'sendMailModal')
-
-                    checkedOnes.forEach(checkbox => {
-                        if (checkbox.checked) {
-                            checkbox.checked = false
-                        }
-                    })
-
+                    } = await response.json();
+                    closeModal(responseMessageElement, message, 'sendMailModal');
+                    checkedOnes.forEach(checkbox => checkbox.checked = false);
                 }
             } catch (error) {
-                console.log("Error : " + error)
+                console.log("Error : " + error);
             }
-
-        })
-
-
-        async function handleDelete() {
-            if (!confirm('Voulez-vous vraiment supprimez ces emails')) {
-                return;
-            }
-            const checkedOnes = document.querySelectorAll('.singleCheckbox:checked')
-            if (checkedOnes.length === 0) {
-                alert("Select which news letter email to delete")
-                return
-            }
-
-            try {
-                this.disabled = true;
-                const response = await fetch('newsLetters', {
-                    method: "DELETE",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "X-CSRF-TOKEN": "{{ csrf_token() }}"
-                    },
-                    body: JSON.stringify({
-                        ids: getIds(checkedOnes)
-                    })
-                });
-                if (response.ok) {
-                    this.disabled = false;
-
-                    const {
-                        message
-                    } = await response.json()
-                    const alertDiv = document.createElement('div')
-                    alertDiv.className = 'alert alert-success'
-                    alertDiv.textContent = message;
-                    document.querySelector('.container').insertAdjacentElement('afterbegin', alertDiv);
-                    setTimeout(() => {
-                        location.reload()
-                        alertDiv.remove()
-                    }, 3000);
-
-
-                }
-            } catch (e) {
-                console.log("Error : " + e);
-            }
-
-        }
-
+        });
 
         selectAllCheckbox.addEventListener('change', function() {
             const deleteBtn = document.getElementById('deleteBtn');
@@ -217,8 +194,8 @@
 
             if (singleCheckboxes.length === 0) {
                 this.disabled = true;
-                return
-            };
+                return;
+            }
 
             if (this.checked) {
                 singleCheckboxes.forEach(checkbox => {
@@ -227,22 +204,22 @@
                     }
                 });
                 if (!deleteBtn || !sendEmailBtn) {
-                    createDeleteBtn()
-                    createSendEmailBtn()
+                    createButton('deleteBtn', 'Delete All', 'btn btn-danger', {}, handleDelete);
+                    createButton('sendEmail', 'Send Emails', 'btn btn-info ml-2', {
+                        'data-bs-toggle': 'modal',
+                        'data-bs-target': '#sendMailModal'
+                    });
                 }
-
             } else {
                 singleCheckboxes.forEach(checkbox => {
                     if (checkbox.checked) {
                         checkbox.checked = false;
                     }
                 });
-                document.getElementById('deleteBtn').remove()
-                document.getElementById('sendEmail').remove()
+                if (deleteBtn) deleteBtn.remove();
+                if (sendEmailBtn) sendEmailBtn.remove();
             }
-
-        })
-
+        });
 
         singleCheckboxes.forEach(checkbox => {
             checkbox.addEventListener('change', function() {
@@ -252,32 +229,34 @@
 
                 if (this.checked) {
                     if (!deleteBtn || !sendEmailBtn) {
-                        createDeleteBtn("Delete");
-                        createSendEmailBtn("Send Email")
+                        createButton('deleteBtn', 'Delete', 'btn btn-danger', {}, handleDelete);
+                        createButton('sendEmail', 'Send Email', 'btn btn-info ml-2', {
+                            'data-bs-toggle': 'modal',
+                            'data-bs-target': '#sendMailModal'
+                        });
                     } else {
                         if (singleChecked.length > 1) {
-                            deleteBtn.innerText = 'Delete All';
-                            sendEmailBtn.innerText = 'Send Emails';
+                            deleteBtn.textContent = 'Delete All';
+                            sendEmailBtn.textContent = 'Send Emails';
                         } else {
-                            deleteBtn.innerText = 'Delete';
-                            sendEmailBtn.innerText = 'Send Email';
+                            deleteBtn.textContent = 'Delete';
+                            sendEmailBtn.textContent = 'Send Email';
                         }
                     }
-
                 } else {
                     if (singleChecked.length === 0) {
                         if (selectAllCheckbox.checked) {
                             selectAllCheckbox.checked = false;
                         }
-                        document.getElementById('deleteBtn').remove();
-                        document.getElementById('sendEmail').remove();
+                        if (deleteBtn) deleteBtn.remove();
+                        if (sendEmailBtn) sendEmailBtn.remove();
                     } else {
                         if (singleChecked.length > 1) {
-                            deleteBtn.innerText = 'Delete All';
-                            sendEmailBtn.innerText = 'Send Emails';
+                            deleteBtn.textContent = 'Delete All';
+                            sendEmailBtn.textContent = 'Send Emails';
                         } else {
-                            deleteBtn.innerText = 'Delete';
-                            sendEmailBtn.innerText = 'Send Email';
+                            deleteBtn.textContent = 'Delete';
+                            sendEmailBtn.textContent = 'Send Email';
                         }
                     }
                 }
