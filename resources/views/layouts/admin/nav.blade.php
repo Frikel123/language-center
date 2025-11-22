@@ -21,7 +21,7 @@
     </form>
     <ul class="navbar-nav navbar-right">
         @livewire('messages-dropdown')
-        @livewire('notification')
+        
 
         <li class="dropdown ">
             <a href="/" class="nav-link  nav-link-lg" target="_blank"><i class="fa fa-home"></i></a>
